@@ -602,13 +602,13 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
       <div id="intelligence-report" className="mt-8 space-y-6 animate-fade-in border-t border-slate-900 pt-8">
         
         {/* Business Summary Banner */}
-        <div className="bg-gradient-to-r from-purple-900/30 via-indigo-950/40 to-slate-950/60 border border-purple-500/30 rounded-xl p-5 shadow-[0_0_20px_rgba(168,85,247,0.1)] flex items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-indigo-900/30 via-indigo-950/40 to-slate-950/60 border border-indigo-500/30 rounded-xl p-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+            <div className="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Sparkles size={18} className="animate-pulse" />
             </div>
             <div>
-              <p className="text-xs font-mono text-purple-300 uppercase tracking-widest font-bold">AIRA INTELLIGENCE DISCOVERY</p>
+              <p className="text-xs text-indigo-300 uppercase tracking-wide font-medium">AIRA INTELLIGENCE DISCOVERY</p>
               <h3 className="text-sm md:text-base font-bold text-white mt-1 leading-snug">
                 Potential revenue opportunity of <span className="text-emerald-400 font-extrabold">{formatINR(totalPotentialRevenue)}</span> identified across 3 high-priority customer segments.
               </h3>
@@ -632,59 +632,59 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           
           {/* Card A: Business Summary Card */}
-          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 hover:border-purple-500/20 hover:shadow-[0_0_15px_rgba(168,85,247,0.05)] transition-all">
+          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 hover:border-indigo-500/20 transition-all">
             <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
-              <ShoppingBag size={14} className="text-purple-400" />
-              <h4 className="text-xs font-bold font-mono text-slate-300 uppercase">Business Summary</h4>
+              <ShoppingBag size={14} className="text-indigo-400" />
+              <h4 className="text-xs font-medium text-slate-300 uppercase">Business Summary</h4>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Customers Mapped</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Customers Mapped</span>
                 <span className="text-xl font-bold text-white font-mono">{importedCustomers.length}</span>
               </div>
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Orders Ingested</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Orders Ingested</span>
                 <span className="text-xl font-bold text-white font-mono">{totalOrdersSum}</span>
               </div>
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Calculated Revenue</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Calculated Revenue</span>
                 <span className="text-xl font-bold text-emerald-400 font-mono">{formatINR(totalSpendSum)}</span>
               </div>
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Top Categories</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Top Categories</span>
                 <span className="text-xs font-medium text-slate-300 block truncate mt-1">{topCategories}</span>
               </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-900 text-[9px] text-slate-500 font-mono leading-relaxed">
+            <div className="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-mono leading-relaxed">
               <strong>Insight:</strong> Average customer lifetime value across this dataset is {formatINR(Math.round(avgSpend))}.
             </div>
           </div>
 
           {/* Card B: Customer Intelligence Card */}
-          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 hover:border-purple-500/20 hover:shadow-[0_0_15px_rgba(168,85,247,0.05)] transition-all">
+          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 hover:border-indigo-500/20 transition-all">
             <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
-              <Users size={14} className="text-purple-400" />
-              <h4 className="text-xs font-bold font-mono text-slate-300 uppercase">Customer Intelligence</h4>
+              <Users size={14} className="text-indigo-400" />
+              <h4 className="text-xs font-medium text-slate-300 uppercase">Customer Intelligence</h4>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Top Persona</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Top Persona</span>
                 <span className="text-xs font-bold text-white mt-1 block truncate uppercase tracking-tight">{topPersona}</span>
               </div>
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">High Value Cohort</span>
-                <span className="text-xs font-bold text-purple-300 mt-1 block truncate uppercase tracking-tight">{highValueCohort}</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">High Value Cohort</span>
+                <span className="text-xs font-bold text-indigo-300 mt-1 block truncate uppercase tracking-tight">{highValueCohort}</span>
               </div>
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Dormant Churn Risk</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Dormant Churn Risk</span>
                 <span className="text-xl font-bold text-rose-400 font-mono">{churnRiskCount} <span className="text-[10px] text-slate-500">accounts</span></span>
               </div>
               <div>
-                <span className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Responsive Channel</span>
+                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Responsive Channel</span>
                 <span className="text-xs font-bold text-emerald-400 mt-1 block truncate uppercase tracking-tight">{responsiveChannel}</span>
               </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-900 text-[9px] text-slate-500 font-mono leading-relaxed">
+            <div className="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-mono leading-relaxed">
               <strong>Recommendation:</strong> Prioritise <span className="text-slate-300">{topPersona}</span> cohorts via <span className="text-slate-300">{responsiveChannel}</span> for the highest conversion lift.
             </div>
           </div>
@@ -695,11 +695,11 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
           
           {/* Column 1: Persona Discovery Card */}
-          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 flex flex-col justify-between hover:border-purple-500/20 hover:shadow-[0_0_15px_rgba(168,85,247,0.05)] transition-all">
+          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 flex flex-col justify-between hover:border-indigo-500/20 transition-all">
             <div>
               <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
-                <Layers size={14} className="text-purple-400" />
-                <h4 className="text-xs font-bold font-mono text-slate-300 uppercase">Persona Distribution</h4>
+                <Layers size={14} className="text-indigo-400" />
+                <h4 className="text-xs font-medium text-slate-300 uppercase">Persona Distribution</h4>
               </div>
               <div className="space-y-3">
                 {finalPersonaDistribution.map((item, idx) => (
@@ -710,7 +710,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                     </div>
                     <div className="h-1 w-full bg-slate-900 rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-purple-500 rounded-full"
+                        className="h-full bg-indigo-500 rounded-full"
                         style={{ width: `${Math.min(100, (item.count / customersCount) * 100)}%` }}
                       />
                     </div>
@@ -718,47 +718,47 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                 ))}
               </div>
             </div>
-            <div className="text-[9px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900">
+            <div className="text-[10px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900">
               Matches customer RFM matrix profiles.
             </div>
           </div>
 
           {/* Column 2: Seasonal Intelligence Card */}
-          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 flex flex-col justify-between hover:border-purple-500/20 hover:shadow-[0_0_15px_rgba(168,85,247,0.05)] transition-all">
+          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 flex flex-col justify-between hover:border-indigo-500/20 transition-all">
             <div>
               <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
-                <Calendar size={14} className="text-purple-400" />
-                <h4 className="text-xs font-bold font-mono text-slate-300 uppercase">Seasonal Context Telemetry</h4>
+                <Calendar size={14} className="text-indigo-400" />
+                <h4 className="text-xs font-medium text-slate-300 uppercase">Seasonal Context Telemetry</h4>
               </div>
 
               {currentActiveSeason ? (
                 <div className="space-y-4">
-                  <div className="bg-purple-950/20 border border-purple-500/10 p-3 rounded-lg flex items-center justify-between">
+                  <div className="bg-indigo-950/20 border border-indigo-500/10 p-3 rounded-lg flex items-center justify-between">
                     <div>
-                      <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500 block">Active Season</span>
+                      <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Active Season</span>
                       <span className="text-xs font-bold text-white font-mono mt-0.5 block">🎆 {currentActiveSeason.name}</span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500 block">Multiplier</span>
+                      <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Multiplier</span>
                       <span className="text-sm font-bold text-emerald-400 font-mono mt-0.5 block">{currentActiveSeason.multiplier}x</span>
                     </div>
                   </div>
 
                   <div className="space-y-3 font-mono text-[10px]">
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[9px]">Target Cohort:</span>
+                      <span className="text-slate-500 uppercase text-[10px]">Target Cohort:</span>
                       <span className="text-slate-200 font-bold text-right truncate max-w-[140px]">{currentActiveSeason.recommendedAudience}</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[9px]">Expected Lift:</span>
+                      <span className="text-slate-500 uppercase text-[10px]">Expected Lift:</span>
                       <span className="text-emerald-400 font-bold">{currentActiveSeason.expectedLift}</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[9px]">Best Channel:</span>
-                      <span className="text-purple-300 font-bold">{currentActiveSeason.recommendedChannel}</span>
+                      <span className="text-slate-500 uppercase text-[10px]">Best Channel:</span>
+                      <span className="text-indigo-300 font-bold">{currentActiveSeason.recommendedChannel}</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[9px]">Event Potential:</span>
+                      <span className="text-slate-500 uppercase text-[10px]">Event Potential:</span>
                       <span className="text-emerald-400 font-bold">{currentActiveSeason.potentialRevenue}</span>
                     </div>
                   </div>
@@ -768,24 +768,24 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
               )}
             </div>
 
-            <div className="text-[9px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900 flex justify-between">
+            <div className="text-[10px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900 flex justify-between">
               <span>Anchor Date: <span className="text-slate-300">{finalDateStr}</span></span>
-              <span className="text-purple-500 font-bold">Multiplier Active</span>
+              <span className="text-indigo-500 font-bold">Multiplier Active</span>
             </div>
           </div>
 
           {/* Column 3: Opportunity Discovery Card */}
-          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 flex flex-col justify-between hover:border-purple-500/20 hover:shadow-[0_0_15px_rgba(168,85,247,0.05)] transition-all">
+          <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 flex flex-col justify-between hover:border-indigo-500/20 transition-all">
             <div>
               <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
-                <Activity size={14} className="text-purple-400" />
-                <h4 className="text-xs font-bold font-mono text-slate-300 uppercase">Opportunities Discovered</h4>
+                <Activity size={14} className="text-indigo-400" />
+                <h4 className="text-xs font-medium text-slate-300 uppercase">Opportunities Discovered</h4>
               </div>
 
               <div className="space-y-3">
                 {isLoadingOpps ? (
                   <div className="flex flex-col items-center justify-center py-8 gap-2 font-mono text-[10px] text-slate-500">
-                    <RefreshCw size={14} className="animate-spin text-purple-400" />
+                    <RefreshCw size={14} className="animate-spin text-indigo-400" />
                     <span>Computing opportunities...</span>
                   </div>
                 ) : (
@@ -793,7 +793,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                     {topOpportunities.map((opp, idx) => (
                       <div 
                         key={idx} 
-                        className="p-3 bg-zinc-900/40 rounded-xl border border-zinc-800/60 hover:border-purple-500/40 hover:bg-zinc-900/80 transition-all cursor-pointer space-y-1"
+                        className="p-3 bg-zinc-900/40 rounded-xl border border-zinc-800/60 hover:border-indigo-500/40 hover:bg-zinc-900/80 transition-all cursor-pointer space-y-1"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="text-[10px] font-bold text-white font-mono">{opp.title}</div>
@@ -805,7 +805,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                             {opp.confidence}
                           </span>
                         </div>
-                        <div className="flex justify-between items-baseline font-mono text-[9px] text-slate-400">
+                        <div className="flex justify-between items-baseline font-mono text-[10px] text-slate-400">
                           <span>Potential: <span className="text-emerald-400 font-bold">{formatINR(opp.revenue)}</span></span>
                           <span>Audience: {opp.size}</span>
                         </div>
@@ -819,9 +819,9 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
               </div>
             </div>
 
-            <div className="text-[9px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900 flex justify-between">
+            <div className="text-[10px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900 flex justify-between">
               <span>Proactive Recovery List</span>
-              <span className="text-purple-400">Top 3 Sorted</span>
+              <span className="text-indigo-400">Top 3 Sorted</span>
             </div>
           </div>
 
@@ -832,22 +832,22 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
   };
 
   return (
-    <section className="mb-12 rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-950/80 backdrop-blur-md select-none shadow-[0_4px_40px_rgba(0,0,0,0.5)] animate-slide-up overflow-hidden border border-slate-800/60">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-purple-500/40 to-transparent" />
+    <section className="mb-12 rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-950/80 select-none animate-slide-up overflow-hidden border border-slate-800/60">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
       <div className="p-6">
       
       {/* Title block */}
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-900/80">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center flex-shrink-0">
-            <Upload size={15} className="text-purple-400" />
+          <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center flex-shrink-0">
+            <Upload size={15} className="text-indigo-400" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono">Import Customers</h2>
+            <h2 className="text-sm font-medium text-white uppercase tracking-wide">Import Customers</h2>
             <p className="text-[10px] text-slate-500 font-mono mt-0.5">AIRA uses this data to segment, score, and target your campaign</p>
           </div>
         </div>
-        <span className="text-[9px] font-mono text-slate-600 hidden sm:block">Step 1 of 2</span>
+        <span className="text-[10px] font-mono text-slate-600 hidden sm:block">Step 1 of 2</span>
       </div>
 
       {/* Tabs list */}
@@ -859,7 +859,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
           }}
           className={`flex-1 py-2.5 text-xs font-mono font-semibold rounded-lg flex items-center justify-center gap-2 transition-all ${
             activeTab === "upload" 
-              ? "bg-purple-600/15 border border-purple-500/30 text-purple-400 font-bold" 
+              ? "bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold" 
               : "text-slate-500 hover:text-slate-300"
           }`}
         >
@@ -873,7 +873,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
           }}
           className={`flex-1 py-2.5 text-xs font-mono font-semibold rounded-lg flex items-center justify-center gap-2 transition-all ${
             activeTab === "paste" 
-              ? "bg-purple-600/15 border border-purple-500/30 text-purple-400 font-bold" 
+              ? "bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold" 
               : "text-slate-500 hover:text-slate-300"
           }`}
         >
@@ -887,7 +887,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
           }}
           className={`flex-1 py-2.5 text-xs font-mono font-semibold rounded-lg flex items-center justify-center gap-2 transition-all ${
             activeTab === "generate" 
-              ? "bg-purple-600/15 border border-purple-500/30 text-purple-400 font-bold" 
+              ? "bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold" 
               : "text-slate-500 hover:text-slate-300"
           }`}
         >
@@ -921,10 +921,10 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             </div>
 
             <div className="flex flex-col gap-4 p-5 border border-slate-800 bg-slate-950/40 rounded-xl w-full">
-              <div className="p-3.5 bg-purple-950/20 border border-purple-500/20 rounded-xl flex items-start gap-2.5">
-                <Info size={16} className="text-purple-400 mt-0.5 flex-shrink-0" />
+              <div className="p-3.5 bg-indigo-950/20 border border-indigo-500/20 rounded-xl flex items-start gap-2.5">
+                <Info size={16} className="text-indigo-400 mt-0.5 flex-shrink-0" />
                 <div className="text-xs font-mono text-slate-300">
-                  <span className="font-bold text-white block mb-1">Convert CSV/Excel to JSON:</span> We recommend using <a href="https://csvtojson.com" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:underline font-bold">csvtojson.com</a>. Since our high-intelligence onboarding tunnel expects structured JSON profiles, you can use this free online tool to convert your existing spreadsheets instantly before pasting or uploading.
+                  <span className="font-bold text-white block mb-1">Convert CSV/Excel to JSON:</span> We recommend using <a href="https://csvtojson.com" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline font-bold">csvtojson.com</a>. Since our high-intelligence onboarding tunnel expects structured JSON profiles, you can use this free online tool to convert your existing spreadsheets instantly before pasting or uploading.
                 </div>
               </div>
               
@@ -938,7 +938,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                   <select
                     value={selectedBrand}
                     onChange={(e) => setSelectedBrand(e.target.value as any)}
-                    className="bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-purple-500/50 font-sans"
+                    className="bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-indigo-500/50 font-sans"
                   >
                     <option value="beauty-brand">Beauty Mapped</option>
                     <option value="fitness-brand">Fitness Mapped</option>
@@ -962,8 +962,8 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             
             {/* Left Column: Demo datasets */}
             <div className="space-y-3">
-              <div className="p-4 rounded-xl border border-purple-500/20 bg-purple-950/10 shadow-lg mb-2 text-left">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-purple-400 uppercase tracking-wider mb-1.5 font-mono">
+              <div className="p-4 rounded-xl border border-indigo-500/20 bg-indigo-950/10 shadow-lg mb-2 text-left">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-indigo-400 uppercase tracking-wide mb-1.5">
                   <Sparkles size={13} className="animate-pulse" />
                   <span>Quick Start</span>
                 </div>
@@ -976,10 +976,10 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                   const isChai = ds.dataset.includes("CHAI");
                   const isPet = ds.dataset.includes("PET") || ds.dataset.includes("PAW") || ds.theme.toLowerCase().includes("pet");
                   const accentClass = isChai 
-                    ? "border-amber-500/20 bg-gradient-to-br from-slate-950/40 via-amber-950/10 to-amber-900/5 hover:border-amber-400/40 hover:shadow-[0_0_15px_rgba(245,158,11,0.08)]" 
+                    ? "border-amber-500/20 bg-gradient-to-br from-slate-950/40 via-amber-950/10 to-amber-900/5 hover:border-amber-400/40" 
                     : isPet 
-                    ? "border-cyan-500/20 bg-gradient-to-br from-slate-950/40 via-cyan-950/10 to-cyan-900/5 hover:border-cyan-400/40 hover:shadow-[0_0_15px_rgba(6,182,212,0.08)]" 
-                    : "border-emerald-500/20 bg-gradient-to-br from-slate-950/40 via-emerald-950/10 to-emerald-900/5 hover:border-emerald-400/40 hover:shadow-[0_0_15px_rgba(16,185,129,0.08)]";
+                    ? "border-cyan-500/20 bg-gradient-to-br from-slate-950/40 via-cyan-950/10 to-cyan-900/5 hover:border-cyan-400/40" 
+                    : "border-emerald-500/20 bg-gradient-to-br from-slate-950/40 via-emerald-950/10 to-emerald-900/5 hover:border-emerald-400/40";
                   const textAccent = isChai ? "text-amber-400" : isPet ? "text-cyan-400" : "text-emerald-400";
                   const Icon = isChai ? Coffee : isPet ? Heart : Dumbbell;
                   return (
@@ -992,10 +992,10 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-white font-mono group-hover:text-purple-400 transition-colors">
+                        <span className="text-[11px] font-bold text-white font-mono group-hover:text-indigo-400 transition-colors">
                           {ds.dataset}
                         </span>
-                        <span className={cn("text-[9px] font-mono px-2 py-0.5 rounded border uppercase tracking-wide font-bold flex items-center gap-1.5", textAccent, isChai ? "border-amber-950 bg-amber-950/30" : isPet ? "border-cyan-950 bg-cyan-950/30" : "border-emerald-950 bg-emerald-950/30")}>
+                        <span className={cn("text-[11px] px-2 py-0.5 rounded border uppercase tracking-wide font-medium flex items-center gap-1.5", textAccent, isChai ? "border-amber-950 bg-amber-950/30" : isPet ? "border-cyan-950 bg-cyan-950/30" : "border-emerald-950 bg-emerald-950/30")}>
                           <Icon size={10} />
                           <span>{isChai ? "Coffee" : isPet ? "Pets" : "Gym"}</span>
                         </span>
@@ -1003,7 +1003,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                       <span className="text-[10px] text-slate-300 font-sans font-medium">
                         {ds.theme}
                       </span>
-                      <span className="text-[9px] text-slate-500 font-mono leading-normal block group-hover:text-slate-400 transition-colors border-t border-slate-900/60 pt-1.5 mt-1">
+                      <span className="text-[10px] text-slate-500 font-mono leading-normal block group-hover:text-slate-400 transition-colors border-t border-slate-900/60 pt-1.5 mt-1">
                         {ds.desc}
                       </span>
                     </div>
@@ -1024,13 +1024,13 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                     }
                   }}
                   placeholder=""
-                  className="w-full min-h-[180px] bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-200 outline-none focus:border-purple-500/70 focus:ring-2 focus:ring-purple-500/10 resize-none transition-all relative z-10"
+                  className="w-full min-h-[180px] bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-200 outline-none focus:border-indigo-500/70 focus:ring-2 focus:ring-indigo-500/10 resize-none transition-all relative z-10"
                 />
                 {!pastedText && (
                   <div className="absolute inset-0 p-4 text-xs font-mono select-none pointer-events-none z-0 text-slate-500/60 leading-normal">
                     <span className="text-slate-500">[</span>
                     <br />
-                    <span>  <span className="text-purple-400/80">"name"</span>: <span className="text-cyan-400/80">"Priya"</span>, <span className="text-purple-400/80">"email"</span>: <span className="text-cyan-400/80">"priya@example.com"</span>, <span className="text-purple-400/80">"totalSpend"</span>: <span className="text-amber-400/80">24500</span>, <span className="text-purple-400/80">"orderCount"</span>: <span className="text-amber-400/80">8</span> ... </span>
+                    <span>  <span className="text-indigo-400/80">"name"</span>: <span className="text-cyan-400/80">"Priya"</span>, <span className="text-indigo-400/80">"email"</span>: <span className="text-cyan-400/80">"priya@example.com"</span>, <span className="text-indigo-400/80">"totalSpend"</span>: <span className="text-amber-400/80">24500</span>, <span className="text-indigo-400/80">"orderCount"</span>: <span className="text-amber-400/80">8</span> ... </span>
                     <br />
                     <span className="text-slate-500">]</span>
                   </div>
@@ -1040,8 +1040,8 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
               {/* Example format + action row */}
               <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 overflow-hidden">
                 <div className="px-3 py-2 border-b border-slate-800/60 flex items-center justify-between">
-                  <span className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-widest">Expected format</span>
-                  <span className="text-[9px] font-mono text-slate-600">name · email · totalSpend · orderCount</span>
+                  <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Expected format</span>
+                  <span className="text-[10px] font-mono text-slate-600">name · email · totalSpend · orderCount</span>
                 </div>
                 <pre className="px-3 py-2.5 text-[10px] font-mono text-slate-400 overflow-x-auto select-text leading-relaxed">
 {`[
@@ -1054,7 +1054,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                   <button
                     onClick={handleSimulatedIngest}
                     disabled={isImporting || !pastedText.trim()}
-                    className="btn-nudge bg-purple-600 hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs px-5 py-2 rounded-lg transition-all flex items-center gap-2 font-mono uppercase tracking-wide shadow-[0_0_12px_rgba(139,92,246,0.25)] hover:shadow-[0_0_18px_rgba(139,92,246,0.4)] flex-shrink-0"
+                    className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs px-5 py-2 rounded-lg transition-all flex items-center gap-2 uppercase tracking-wide flex-shrink-0"
                   >
                     {isImporting ? <RefreshCw className="animate-spin w-3 h-3" /> : null}
                     <span>Ingest Data</span>
@@ -1083,7 +1083,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                 type="button"
                 onClick={() => handleDemoGenerate("beauty-brand")}
                 disabled={isImporting}
-                className="btn-nudge px-6 py-3 border border-purple-600/40 hover:border-purple-500/70 bg-purple-950/20 hover:bg-purple-950/40 rounded-xl text-xs font-semibold font-mono text-purple-300 hover:text-white tracking-wide transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-6 py-3 border border-indigo-600/40 hover:border-indigo-500/70 bg-indigo-950/20 hover:bg-indigo-950/40 rounded-xl text-xs font-semibold font-mono text-indigo-300 hover:text-white tracking-wide transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {isImporting && selectedBrand === "beauty-brand" && <RefreshCw className="animate-spin w-4 h-4 mr-1" />}
                 <ShoppingBag size={13} />
@@ -1093,7 +1093,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                 type="button"
                 onClick={() => handleDemoGenerate("fitness-brand")}
                 disabled={isImporting}
-                className="btn-nudge px-6 py-3 border border-purple-600/40 hover:border-purple-500/70 bg-purple-950/20 hover:bg-purple-950/40 rounded-xl text-xs font-semibold font-mono text-purple-300 hover:text-white tracking-wide transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-6 py-3 border border-indigo-600/40 hover:border-indigo-500/70 bg-indigo-950/20 hover:bg-indigo-950/40 rounded-xl text-xs font-semibold font-mono text-indigo-300 hover:text-white tracking-wide transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {isImporting && selectedBrand === "fitness-brand" && <RefreshCw className="animate-spin w-4 h-4 mr-1" />}
                 <Dumbbell size={13} />

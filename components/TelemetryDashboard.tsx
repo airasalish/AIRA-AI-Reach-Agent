@@ -84,7 +84,7 @@ export default function TelemetryDashboard({
     <>
       {/* Slide-out Sidebar Drawer */}
       <div className={cn(
-        "fixed inset-y-0 right-0 z-40 w-full max-w-[400px] border-l border-slate-800/80 bg-slate-950/95 backdrop-blur-md shadow-[-10px_0_30px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-in-out p-5 flex flex-col justify-between pointer-events-auto",
+        "fixed inset-y-0 right-0 z-40 w-full max-w-[400px] border-l border-slate-800/80 bg-slate-950/95 shadow-[-10px_0_30px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-in-out p-5 flex flex-col justify-between pointer-events-auto",
         isOpen ? "translate-x-0" : "translate-x-full"
       )}>
         <div className="space-y-5 flex-1 flex flex-col overflow-hidden">
@@ -93,9 +93,9 @@ export default function TelemetryDashboard({
           className="flex items-center gap-2 border-b border-slate-900 pb-3 select-none cursor-pointer hover:bg-slate-900/30 transition-all rounded-lg px-2 -mx-2 group"
           onClick={() => setIsOpen(false)}
         >
-          <Terminal size={16} className="text-indigo-400 group-hover:scale-110 transition-transform" />
-          <h3 className="text-xs font-bold font-mono text-slate-300 uppercase tracking-wider flex-1">AIRA Observability Stack</h3>
-          <span className="text-[9px] text-slate-600 font-mono opacity-60 group-hover:opacity-100 transition-opacity">← click to close</span>
+          <Terminal size={16} className="text-indigo-400 transition-transform" />
+          <h3 className="text-xs font-medium text-slate-300 uppercase tracking-wide flex-1">AIRA Observability Stack</h3>
+          <span className="text-[10px] text-slate-600 font-mono opacity-60 group-hover:opacity-100 transition-opacity">← click to close</span>
         </div>
 
           {/* Tab Selection Row */}
@@ -133,7 +133,7 @@ export default function TelemetryDashboard({
                       <button 
                         type="button"
                         onClick={clearHistory}
-                        className="text-[9px] text-rose-400 hover:text-rose-300 hover:underline transition-colors uppercase tracking-wider font-bold"
+                        className="text-[10px] text-rose-400 hover:text-rose-300 hover:underline transition-colors uppercase tracking-wider font-bold"
                       >
                         Clear History
                       </button>
@@ -157,7 +157,7 @@ export default function TelemetryDashboard({
                         className={cn(
                           "w-full text-left p-3 rounded-xl border font-mono text-xs cursor-pointer transition-all flex flex-col gap-1.5",
                           currentCampaign?.id === item.id 
-                            ? "bg-indigo-950/25 border-indigo-500/40 text-indigo-300 shadow-[0_0_15px_rgba(99,102,241,0.05)]" 
+                            ? "bg-indigo-950/25 border-indigo-500/40 text-indigo-300" 
                             : "bg-slate-900/40 border-slate-800/60 text-slate-400 hover:bg-slate-900 hover:border-slate-700"
                         )}
                       >

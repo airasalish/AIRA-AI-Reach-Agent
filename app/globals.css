@@ -148,7 +148,7 @@
     linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
 }
 
-/* ── 2026 Premium Creative UI Enhancements ──────────────── */
+/* ── Legacy effect utilities (neutralised at the end of this file) ── */
 
 /* Mesh Gradient Orbs Animation */
 @keyframes floatOrbOne {
@@ -227,7 +227,7 @@
   box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
 }
 
-/* ── Elite card styles ──────────────────────────────────── */
+/* ── Card styles ──────────────────────────────────── */
 .card-elite {
   background: linear-gradient(to bottom, rgba(15,23,42,0.7), rgba(2,6,23,0.9));
   border: 1px solid rgba(51,65,85,0.6);
@@ -309,3 +309,63 @@
   animation: none;
 }
 
+
+/* ── Design system overrides ─────────────────────────────────
+   One accent (indigo), solid surfaces, no glow or ambient motion.
+   Placed last so they win over the legacy utilities above. */
+.bg-grid { background-image: none; }
+
+.glass-panel,
+.card-elite {
+  background: #11131c;
+  backdrop-filter: none;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.glass-panel-hover { transition: border-color 0.15s ease; }
+.glass-panel-hover:hover,
+.card-elite:hover {
+  background: #11131c;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: none;
+  transform: none;
+}
+
+.header-glass {
+  background: rgba(11, 13, 20, 0.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.gradient-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #a5b4fc;
+}
+
+.glow-accent,
+.glow-success { box-shadow: none; }
+
+.premium-input-focus:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.section-rule::before { background: rgba(148, 163, 184, 0.12); }
+
+.btn-nudge,
+.glow-dot,
+.animate-orb-one,
+.animate-orb-two,
+.animate-breathing-aura,
+.animate-bounce,
+.animate-pulse { animation: none; }
+
+.scan-line::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -115,7 +115,7 @@ export function DevWarLogs() {
         <div className="flex items-center gap-3 relative z-[9999]">
           
           {/* Permanent Left Label Text Pill */}
-          <div className="bg-slate-950/80 backdrop-blur-md border border-slate-800 text-slate-300 font-mono text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-xl tracking-tight select-none">
+          <div className="bg-slate-950/80 border border-slate-800 text-slate-300 font-mono text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-xl tracking-tight select-none">
             See Errors / Problems Faced
           </div>
 
@@ -123,9 +123,9 @@ export function DevWarLogs() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="w-14 h-14 rounded-full bg-gradient-to-tr from-red-500 to-pink-500 hover:from-red-400 hover:to-pink-400 flex items-center justify-center text-white shadow-2xl shadow-purple-950/50 transition-all duration-200 hover:scale-110 active:scale-95 outline-none border border-white/10"
+            className="w-14 h-14 rounded-full bg-gradient-to-tr from-red-500 to-indigo-500 hover:from-red-400 hover:to-indigo-400 flex items-center justify-center text-white shadow-2xl transition-all duration-200 outline-none border border-white/10"
           >
-            <span className="absolute inset-0 rounded-full bg-pink-500/30 animate-ping opacity-75" />
+            <span className="absolute inset-0 rounded-full bg-indigo-500/30 animate-ping opacity-75" />
             <FileText size={22} className="text-white drop-shadow relative z-10" />
           </button>
         </div>

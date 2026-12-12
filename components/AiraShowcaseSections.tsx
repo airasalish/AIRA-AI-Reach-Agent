@@ -77,31 +77,17 @@ const KNOWN_GAPS = [
 
 const STATUS_STYLES = {
   Planning: "border-slate-700 bg-slate-900/60 text-slate-400",
-  Prototype: "border-purple-800/60 bg-purple-950/40 text-purple-300",
+  Prototype: "border-indigo-800/60 bg-indigo-950/40 text-indigo-300",
   "Coming Soon": "border-indigo-800/60 bg-indigo-950/40 text-indigo-300",
 };
 
-function StrawberryLogo({ size = "sm" }: { size?: "sm" | "lg" }) {
-  const dim = size === "lg" ? "w-10 h-10" : "w-8 h-8";
-  const iconSize = size === "lg" ? 18 : 14;
-  return (
-    <div
-      className={cn(
-        "rounded-xl bg-gradient-to-br from-[#ef4444] to-[#ec4899] flex items-center justify-center shadow-lg shadow-red-950/50 flex-shrink-0 border border-red-400/20",
-        dim
-      )}
-    >
-      <Sparkles size={iconSize} className="text-white animate-pulse" />
-    </div>
-  );
-}
 
 export function AchievementsSection() {
   return (
     <section className="w-full py-12 md:py-16 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-8">
-          <p className="text-xs font-mono text-purple-400 uppercase tracking-widest mb-2">
+          <p className="text-xs text-indigo-400 uppercase tracking-wide mb-2">
             Biggest Wins
           </p>
           <h2 className="text-2xl md:text-3xl font-bold text-white">
@@ -119,7 +105,7 @@ export function AchievementsSection() {
             const isInfra = win.tag === "Infra";
             
             const borderClass = isCore
-              ? "border-l-2 border-l-purple-500 hover:border-purple-400"
+              ? "border-l-2 border-l-indigo-500 hover:border-indigo-400"
               : isShipped
               ? "border-l-2 border-l-emerald-500 hover:border-emerald-400"
               : isAI
@@ -149,7 +135,7 @@ export function AchievementsSection() {
               : "Goal";
 
             const statusColor = isCore
-              ? "text-purple-400"
+              ? "text-indigo-400"
               : isShipped
               ? "text-emerald-400"
               : isAI
@@ -162,12 +148,12 @@ export function AchievementsSection() {
               <div
                 key={win.title}
                 className={cn(
-                  "group rounded-xl border border-slate-800 bg-slate-950/60 p-4 hover:-translate-y-1 hover:shadow-[0_4px_25px_rgba(168,85,247,0.06)] transition-all duration-300 flex flex-col justify-between min-h-[110px]",
+                  "group rounded-xl border border-slate-800 bg-slate-950/60 p-4 transition-all duration-300 flex flex-col justify-between min-h-[110px]",
                   borderClass
                 )}
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <span className="text-[9px] font-mono uppercase px-2 py-0.5 rounded-full border border-slate-800 text-slate-500 bg-slate-950/40">
+                  <span className="text-[11px] uppercase px-2 py-0.5 rounded-full border border-slate-800 text-slate-500 bg-slate-950/40">
                     {win.tag}
                   </span>
                   <Icon size={12} className={statusColor} />
@@ -179,7 +165,7 @@ export function AchievementsSection() {
                   {win.title}
                 </p>
                 <div className="flex justify-end mt-2 pt-1 border-t border-slate-900/30">
-                  <span className={cn("text-[8.5px] font-mono uppercase tracking-wider", statusColor)}>
+                  <span className={cn("text-[8.5px] uppercase tracking-wide", statusColor)}>
                     ● {statusText}
                   </span>
                 </div>
@@ -206,16 +192,16 @@ export function AboutBuilderSection() {
         <div className="border border-slate-800 bg-slate-950/50 p-6 md:p-8 rounded-2xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#ef4444] to-[#ec4899] flex items-center justify-center shadow-xl shadow-red-900/30 mb-4">
+              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-600 flex items-center justify-center shadow-xl mb-4">
                 <Cpu className="w-10 h-10 text-white animate-pulse" />
               </div>
               <div className="flex flex-col gap-2 items-center md:items-start">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-950 bg-emerald-950/20 text-emerald-400 text-xs font-mono uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-950 bg-emerald-950/20 text-emerald-400 text-xs uppercase tracking-wide">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   SYSTEM OPERATOR
                 </span>
                 <span className="text-[10px] font-mono text-slate-500 tracking-wider">
-                  NODE ID: <span className="text-purple-400">0x41697261</span>
+                  NODE ID: <span className="text-indigo-400">0x41697261</span>
                 </span>
               </div>
             </div>
@@ -235,12 +221,12 @@ export function AboutBuilderSection() {
                     key={item}
                     className="flex items-start gap-2 text-xs md:text-sm text-slate-300 font-mono"
                   >
-                    <span className="text-purple-500 mt-0.5 flex-shrink-0 select-none">▸</span>
+                    <span className="text-indigo-500 mt-0.5 flex-shrink-0 select-none">▸</span>
                     {item}
                   </li>
                 ))}
               </ul>
-              <blockquote className="border-l-2 border-purple-500/50 pl-4 italic text-slate-400 text-sm leading-relaxed font-sans">
+              <blockquote className="border-l-2 border-indigo-500/50 pl-4 italic text-slate-400 text-sm leading-relaxed font-sans">
                 &ldquo;Building AI agents and systems that bridge the gap between
                 innovation and execution.&rdquo;
               </blockquote>
@@ -257,7 +243,7 @@ export function AIRoadmapSection() {
     <section className="w-full py-12 md:py-16 border-t border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative">
         <div className="mb-8">
-          <p className="text-xs font-mono text-indigo-400 uppercase tracking-widest mb-2">
+          <p className="text-xs text-indigo-400 uppercase tracking-wide mb-2">
             2026 Roadmap
           </p>
           <h2 className="text-2xl md:text-3xl font-bold text-white">
@@ -270,7 +256,7 @@ export function AIRoadmapSection() {
         </div>
 
         {/* Timeline track connector line */}
-        <div className="absolute left-1/2 top-36 bottom-12 w-px bg-gradient-to-b from-indigo-500/30 via-purple-500/15 to-transparent hidden lg:block -translate-x-1/2" />
+        <div className="absolute left-1/2 top-36 bottom-12 w-px bg-gradient-to-b from-indigo-500/30 via-indigo-500/15 to-transparent hidden lg:block -translate-x-1/2" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
           {AI_ROADMAP.map((item) => {
@@ -283,11 +269,11 @@ export function AIRoadmapSection() {
             
             if (isPlanning) {
               badgeStyle = "border-dashed border-slate-700 bg-slate-900/30 text-slate-500";
-              cardStyle = "border-slate-900 bg-slate-950/30 opacity-60 hover:opacity-100 hover:border-slate-700";
+              cardStyle = "border-slate-900 bg-slate-950/30 opacity-80 hover:opacity-100 hover:border-slate-700";
             } else if (isComing) {
               badgeStyle = "border-indigo-500/25 bg-indigo-950/40 text-indigo-300";
             } else if (isProto) {
-              badgeStyle = "bg-gradient-to-r from-purple-500/10 to-indigo-500/10 border-purple-500/30 text-purple-200";
+              badgeStyle = "bg-gradient-to-r from-indigo-500/10 to-indigo-500/10 border-indigo-500/30 text-indigo-200";
             }
 
             return (
@@ -304,7 +290,7 @@ export function AIRoadmapSection() {
                   </h3>
                   <span
                     className={cn(
-                      "text-[8px] font-mono uppercase px-2 py-0.5 rounded border flex-shrink-0 flex items-center gap-1 font-bold",
+                      "text-[11px] uppercase px-2 py-0.5 rounded border flex-shrink-0 flex items-center gap-1 font-medium",
                       badgeStyle
                     )}
                   >
@@ -368,10 +354,10 @@ export function KnownLimitationsSection() {
           onClick={() => setOpen((v) => !v)}
           className="w-full flex items-center justify-between gap-4 px-4 py-3 rounded-xl border border-slate-800/60 bg-transparent hover:bg-slate-900/30 transition-colors text-left"
         >
-          <span className="text-xs font-mono text-slate-500 uppercase tracking-wider flex items-center gap-2">
+          <span className="text-xs text-slate-500 uppercase tracking-wide flex items-center gap-2">
             <span>Known Limitations</span>
             <span className="text-[10px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full text-slate-400">
-              13 items acknowledged
+              {LIMITATION_GROUPS.reduce((n, g) => n + g.items.length, 0)} items acknowledged
             </span>
           </span>
           {open ? (
@@ -385,7 +371,7 @@ export function KnownLimitationsSection() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {LIMITATION_GROUPS.map((group) => (
                 <div key={group.title} className="space-y-3">
-                  <h4 className="text-[11px] font-bold font-mono text-purple-400 uppercase tracking-wider border-b border-slate-900 pb-1.5">
+                  <h4 className="text-[11px] font-medium text-indigo-400 uppercase tracking-wide border-b border-slate-900 pb-1.5">
                     {group.title}
                   </h4>
                   <ul className="space-y-2">
@@ -399,7 +385,7 @@ export function KnownLimitationsSection() {
                           <span className="leading-snug">{item.text}</span>
                         </div>
                         {item.roadmap && (
-                          <span className="text-[8px] font-mono text-indigo-400 font-bold border border-indigo-900/40 bg-indigo-950/20 px-1.5 py-0.2 rounded shrink-0 whitespace-nowrap">
+                          <span className="text-[10px] font-mono text-indigo-400 font-bold border border-indigo-900/40 bg-indigo-950/20 px-1.5 py-0.2 rounded shrink-0 whitespace-nowrap">
                             → Roadmap
                           </span>
                         )}
@@ -418,143 +404,34 @@ export function KnownLimitationsSection() {
 
 export function MegaFooter() {
   return (
-    <footer className="w-full bg-black text-white py-16 md:py-24 border-t border-white/5 relative z-30">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12 mb-12">
-          <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <StrawberryLogo />
-              <span className="text-xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-                AIRA
-              </span>
-            </div>
-            <p className="text-slate-400 text-sm">
-              AI-Native Customer Reach Platform
-            </p>
-            <p className="text-slate-600 text-xs mt-2">
-              Built for Xeno · Take-home assignment
-            </p>
-            <span className="inline-flex mt-3 text-[10px] font-mono px-2 py-0.5 rounded-full border border-slate-700 text-slate-500">
-              Demo mode
-            </span>
-          </div>
-          <div>
-            <h4 className="text-slate-400 text-xs font-semibold uppercase mb-4">
-              Platform
-            </h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Audience Studio
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Campaigns
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Analytics
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Journey Designer
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-slate-400 text-xs font-semibold uppercase mb-4">
-              AI Agents
-            </h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Reach Agent
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Segment Agent
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Copy Agent
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Channel Agent
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-slate-400 text-xs font-semibold uppercase mb-4">
-              Resources
-            </h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Documentation
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  API Reference
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Walkthrough
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-slate-400 text-xs font-semibold uppercase mb-4">
-              Company
-            </h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Xeno Take-home
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer className="w-full border-t border-white/10 mt-16 relative z-30">
+      <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm text-slate-500">
+        <div className="flex items-center gap-2.5">
+          <span className="w-6 h-6 rounded-md bg-indigo-600 flex items-center justify-center text-white text-xs font-semibold">
+            A
+          </span>
+          <span className="font-medium text-slate-300">AIRA</span>
+          <span>· Built by Aira K. Salish for the Xeno engineering take-home</span>
         </div>
-        <div className="border-t border-white/10 my-8" />
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <div>
-            © 2026 AIRA — AI-Native CRM. Built for the Xeno Engineering
-            take-home assignment.
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-800 text-slate-500 font-mono">
-              <StrawberryLogo size="sm" />
-              Aira K. Salish
-            </span>
-          </div>
-        </div>
+        <nav className="flex items-center gap-6">
+          <a
+            href="https://github.com/airasalish/AIRA-AI-Reach-Agent"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-slate-200 transition-colors"
+          >
+            Source
+          </a>
+          <a
+            href="https://github.com/airasalish/AIRA-AI-Reach-Agent#readme"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-slate-200 transition-colors"
+          >
+            Documentation
+          </a>
+          <span>Campaign delivery is simulated</span>
+        </nav>
       </div>
     </footer>
   );
@@ -562,17 +439,13 @@ export function MegaFooter() {
 
 export function AttributionBar() {
   return (
-    <div className="w-full border-t border-slate-900 bg-slate-950/80 backdrop-blur-md fixed bottom-0 left-0 right-0 z-30">
+    <div className="w-full border-t border-slate-900 bg-slate-950/80">
       <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <span>AIRA · Import your own data or use the built-in demo datasets · all campaign logic runs live</span>
+        <span>AIRA · Import your own data or use the built-in demo datasets · campaign logic runs live, delivery is simulated</span>
         <div className="flex items-center gap-4">
           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-emerald-900/60 bg-emerald-950/30 text-emerald-400 font-mono">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             Groq Llama 3.3
-          </span>
-          <span className="flex items-center gap-1.5 font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            250 customers · 1,200 orders loaded
           </span>
         </div>
       </div>

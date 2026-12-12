@@ -54,10 +54,10 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
     if (p.includes("tech")) return <Laptop size={14} className="text-blue-400" />;
     if (p.includes("luxury")) return <Crown size={14} className="text-amber-400" />;
     if (p.includes("fitness") || p.includes("freak")) return <Dumbbell size={14} className="text-emerald-400" />;
-    if (p.includes("discount")) return <Tag size={14} className="text-purple-400" />;
+    if (p.includes("discount")) return <Tag size={14} className="text-indigo-400" />;
     if (p.includes("loyal")) return <Heart size={14} className="text-rose-400" />;
     if (p.includes("impulse")) return <Zap size={14} className="text-yellow-400" />;
-    if (p.includes("gift")) return <Gift size={14} className="text-pink-400" />;
+    if (p.includes("gift")) return <Gift size={14} className="text-indigo-400" />;
     if (p.includes("inactive")) return <Clock size={14} className="text-slate-500" />;
     return <User size={14} className="text-indigo-400" />;
   };
@@ -176,7 +176,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
   const getChannelIcon = (ch: string) => {
     const channel = (ch || "").toLowerCase();
     if (channel.includes("whatsapp")) return <MessageSquare size={13} className="text-emerald-400" />;
-    if (channel.includes("email")) return <Mail size={13} className="text-purple-400" />;
+    if (channel.includes("email")) return <Mail size={13} className="text-indigo-400" />;
     return <Phone size={13} className="text-indigo-400" />;
   };
 
@@ -184,21 +184,21 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
   const normalizedPersona = normalizePersonaName(rawPersona);
 
   return (
-    <section data-tour="customer-spotlight" className="mb-12 rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-950/80 backdrop-blur-md select-none shadow-[0_4px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(168,85,247,0.08)] transition-all duration-300 animate-slide-up overflow-hidden border border-slate-800/60 hover:border-purple-500/20">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-purple-500/40 to-transparent" />
+    <section data-tour="customer-spotlight" className="mb-12 rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-950/80 select-none transition-all duration-300 animate-slide-up overflow-hidden border border-slate-800/60 hover:border-indigo-500/20">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
       <div className="p-6">
       {/* Title */}
       <div className="flex items-center justify-between border-b border-slate-900 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-            <Award size={15} className="text-purple-400" />
+          <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+            <Award size={15} className="text-indigo-400" />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono">Top Customer Spotlight</h3>
-            <p className="text-[9px] text-slate-500 font-mono mt-0.5">Your highest-value customers, ranked by recency, purchase frequency, and total spend (RFM)</p>
+            <h3 className="text-xs font-medium text-white uppercase tracking-wide">Top Customer Spotlight</h3>
+            <p className="text-[10px] text-slate-500 font-mono mt-0.5">Your highest-value customers, ranked by recency, purchase frequency, and total spend (RFM)</p>
           </div>
         </div>
-        <span className="text-[9px] font-mono bg-purple-950/30 text-purple-400 border border-purple-900/30 px-2 py-0.5 rounded-md">
+        <span className="text-[10px] font-mono bg-indigo-950/30 text-indigo-400 border border-indigo-900/30 px-2 py-0.5 rounded-md">
           Rank #{currentIndex + 1} of {mvpList.length}
         </span>
       </div>
@@ -209,13 +209,13 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
         <div className="flex-1 flex flex-col gap-4">
           
           {/* Futuristic VIP Card Visual */}
-          <div className="relative w-full h-44 rounded-2xl bg-gradient-to-br from-indigo-950/60 via-slate-900/90 to-purple-950/60 border border-purple-500/20 p-5 flex flex-col justify-between overflow-hidden shadow-2xl group hover:border-purple-400/40 hover:shadow-[0_0_25px_rgba(168,85,247,0.15)] transition-all duration-300 select-none">
+          <div className="relative w-full h-44 rounded-2xl bg-gradient-to-br from-indigo-950/60 via-slate-900/90 to-indigo-950/60 border border-indigo-500/20 p-5 flex flex-col justify-between overflow-hidden shadow-2xl group hover:border-indigo-400/40 transition-all duration-300 select-none">
             {/* Ambient sliding light streak */}
             <div className="absolute -inset-y-12 -left-12 w-12 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 translate-x-[-100%] group-hover:translate-x-[400%] transition-transform duration-1000 ease-out" />
             
             <div className="flex justify-between items-start relative z-10">
               <div className="space-y-0.5 text-left">
-                <span className="text-[8px] font-mono text-purple-400 tracking-[0.25em] uppercase font-bold">AIRA VIP DOSSIER</span>
+                <span className="text-[11px] text-indigo-400 tracking-wide uppercase font-medium">AIRA VIP DOSSIER</span>
                 <h4 className="text-lg font-black text-white tracking-wide font-sans truncate max-w-[200px]">{currentCustomer.name}</h4>
                 <span className="text-[10px] font-mono text-slate-400 truncate max-w-[220px] block">{currentCustomer.email}</span>
               </div>
@@ -235,18 +235,18 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
 
             <div className="flex justify-between items-end relative z-10 border-t border-slate-900/40 pt-3 text-left">
               <div className="space-y-0.5">
-                <span className="text-[7px] font-mono text-slate-500 uppercase tracking-wider block">Customer Segment</span>
+                <span className="text-[7px] text-slate-500 uppercase tracking-wide block">Customer Segment</span>
                 <div className="flex items-center gap-1.5">
                   {getPersonaIcon(rawPersona)}
-                  <span className="text-[9.5px] font-bold text-slate-200 font-mono uppercase tracking-wider">
+                  <span className="text-[9.5px] font-medium text-slate-200 uppercase tracking-wide">
                     {normalizedPersona}
                   </span>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-[7px] font-mono text-slate-500 uppercase tracking-wider block">RFM Rating</span>
+                <span className="text-[7px] text-slate-500 uppercase tracking-wide block">RFM Rating</span>
                 <span className="text-lg font-extrabold text-emerald-400 font-mono tracking-tight">
-                  {currentCustomer.mvpScore.toFixed(1)}<span className="text-[9px] text-slate-500">/100</span>
+                  {currentCustomer.mvpScore.toFixed(1)}<span className="text-[10px] text-slate-500">/100</span>
                 </span>
               </div>
             </div>
@@ -257,9 +257,9 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
             <div className="flex-1 space-y-1 text-left">
               <div className="flex items-center gap-1.5">
                 <span className={`w-1.5 h-1.5 rounded-full ${churnRisk.label === "Low" ? "bg-emerald-500" : churnRisk.label === "Medium" ? "bg-amber-500" : "bg-rose-500"}`} />
-                <span className="text-[8px] font-mono text-slate-400 uppercase tracking-widest">{churnRisk.label} Churn Risk Profile</span>
+                <span className="text-[11px] text-slate-400 uppercase tracking-wide">{churnRisk.label} Churn Risk Profile</span>
               </div>
-              <p className="text-xs text-purple-200/90 font-sans italic pl-1 leading-relaxed">
+              <p className="text-xs text-indigo-200/90 font-sans italic pl-1 leading-relaxed">
                 "{getWittyObservation(currentCustomer)}"
               </p>
             </div>
@@ -268,10 +268,10 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
             <button
               onClick={handleCycleNext}
               title="Cycle to next top customer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-purple-500/40 text-slate-400 hover:text-purple-300 transition-all cursor-pointer flex-shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 text-slate-400 hover:text-indigo-300 transition-all cursor-pointer flex-shrink-0"
             >
               <RefreshCw size={11} className="hover:rotate-180 transition-transform duration-500" />
-              <span className="text-[10px] font-mono font-semibold uppercase tracking-wider">Next Customer</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wide">Next Customer</span>
             </button>
           </div>
 
@@ -283,7 +283,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
           {/* Attribute 1: LTV */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
             <div className="flex justify-between items-start">
-              <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500">Lifetime Value</span>
+              <span className="text-[11px] uppercase tracking-wide text-slate-500">Lifetime Value</span>
               <TrendingUp size={12} className="text-emerald-500/60" />
             </div>
             <div className="mt-4">
@@ -297,7 +297,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
           {/* Attribute 2: Orders count */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
             <div className="flex justify-between items-start">
-              <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500">Order Frequency</span>
+              <span className="text-[11px] uppercase tracking-wide text-slate-500">Order Frequency</span>
               <ShoppingBag size={12} className="text-indigo-400/60" />
             </div>
             <div className="mt-4">
@@ -310,23 +310,23 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
 
           {/* Attribute 3: Favorite Category */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
-            <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500 block mb-3">Favorite Category</span>
+            <span className="text-[11px] uppercase tracking-wide text-slate-500 block mb-3">Favorite Category</span>
             <div className="space-y-1">
-              <span className="text-[10px] font-bold text-slate-200 font-mono uppercase tracking-wide bg-purple-950/40 border border-purple-900/30 px-2.5 py-1 rounded-md inline-block">
+              <span className="text-[11px] font-medium text-slate-200 uppercase tracking-wide bg-indigo-950/40 border border-indigo-900/30 px-2.5 py-1 rounded-md inline-block">
                 {currentCustomer.favoriteCategory || (currentCustomer.tags && currentCustomer.tags[1]) || "General"}
               </span>
-              <span className="text-[8px] text-slate-500 font-mono block mt-1">Main transaction anchor</span>
+              <span className="text-[10px] text-slate-500 font-mono block mt-1">Main transaction anchor</span>
             </div>
           </div>
 
           {/* Attribute 4: Preferred Channel */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
-            <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500 block mb-3">Preferred Channel</span>
+            <span className="text-[11px] uppercase tracking-wide text-slate-500 block mb-3">Preferred Channel</span>
             <div className="flex items-center gap-1.5 mt-2">
               <div className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center">
                 {getChannelIcon(currentCustomer.preferredChannel)}
               </div>
-              <span className="text-xs font-bold text-slate-300 font-mono uppercase tracking-wider">
+              <span className="text-xs font-medium text-slate-300 uppercase tracking-wide">
                 {currentCustomer.preferredChannel || "Email"}
               </span>
             </div>

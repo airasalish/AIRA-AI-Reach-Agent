@@ -164,13 +164,13 @@ export default function BusinessIntelligencePortal() {
   }
 
   return (
-    <section className="mb-12 border border-slate-800/80 rounded-2xl bg-slate-950/40 backdrop-blur-md p-6 select-none shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
+    <section className="mb-12 border border-slate-800/80 rounded-2xl bg-slate-950/40 p-6 select-none">
       <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-900">
-        <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-          <Sparkles size={15} className="text-purple-400" />
+        <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+          <Sparkles size={15} className="text-indigo-400" />
         </div>
         <div>
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono">Business Intelligence Portal</h2>
+          <h2 className="text-sm font-medium text-white uppercase tracking-wide">Business Intelligence Portal</h2>
           <p className="text-[10px] text-slate-500 font-mono mt-0.5">// REAL-TIME DATA CAPTURE AND SEASONAL ROI TELEMETRY</p>
         </div>
       </div>
@@ -181,18 +181,18 @@ export default function BusinessIntelligencePortal() {
         <div className="border border-slate-900 bg-slate-950/60 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-slate-200 font-mono mb-4">
-              <Database size={13} className="text-purple-400" />
+              <Database size={13} className="text-indigo-400" />
               <span>CRM INGESTION DRIVE</span>
             </div>
 
             <div className="space-y-3.5 mb-5">
               <div className="space-y-1">
-                <label className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Brand Vertical</label>
+                <label className="text-[11px] uppercase tracking-wide text-slate-500 block">Brand Vertical</label>
                 <select
                   value={ingestBrand}
                   onChange={(e) => setIngestBrand(e.target.value as any)}
                   disabled={isImporting}
-                  className="w-full bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed font-sans"
+                  className="w-full bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-indigo-500/50 disabled:opacity-50 disabled:cursor-not-allowed font-sans"
                 >
                   <option value="beauty-brand">💄 Beauty Brand (₹500 - ₹3000)</option>
                   <option value="fitness-brand">💪 Fitness Brand (₹800 - ₹2500)</option>
@@ -201,7 +201,7 @@ export default function BusinessIntelligencePortal() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Customers (1-100)</label>
+                  <label className="text-[11px] uppercase tracking-wide text-slate-500 block">Customers (1-100)</label>
                   <input
                     type="number"
                     min={1}
@@ -212,11 +212,11 @@ export default function BusinessIntelligencePortal() {
                       setIngestCustCount(isNaN(val) ? 0 : val);
                     }}
                     disabled={isImporting}
-                    className="w-full bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-purple-500/50 disabled:opacity-50 font-mono"
+                    className="w-full bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-indigo-500/50 disabled:opacity-50 font-mono"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] uppercase tracking-wider font-mono text-slate-500 block">Orders/Cust (1-10)</label>
+                  <label className="text-[11px] uppercase tracking-wide text-slate-500 block">Orders/Cust (1-10)</label>
                   <input
                     type="number"
                     min={1}
@@ -227,7 +227,7 @@ export default function BusinessIntelligencePortal() {
                       setIngestOrdersPerCust(isNaN(val) ? 0 : val);
                     }}
                     disabled={isImporting}
-                    className="w-full bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-purple-500/50 disabled:opacity-50 font-mono"
+                    className="w-full bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-indigo-500/50 disabled:opacity-50 font-mono"
                   />
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function BusinessIntelligencePortal() {
 
           <div>
             {ingestCustCount * ingestOrdersPerCust > 500 && (
-              <p className="text-[9px] text-rose-400 font-mono mb-3">
+              <p className="text-[10px] text-rose-400 font-mono mb-3">
                 Limit Exceeded: Generated orders cannot exceed 500.
               </p>
             )}
@@ -261,11 +261,11 @@ export default function BusinessIntelligencePortal() {
             <button
               onClick={handleIngest}
               disabled={isImporting || ingestCustCount < 1 || ingestCustCount > 100 || ingestOrdersPerCust < 1 || ingestOrdersPerCust > 10 || (ingestCustCount * ingestOrdersPerCust > 500)}
-              className="w-full py-2.5 rounded-lg font-semibold text-xs transition-all flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-500 text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-purple-600"
+              className="w-full py-2.5 rounded-lg font-semibold text-xs transition-all flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-indigo-600"
             >
               {isImporting ? (
                 <>
-                  <RefreshCw size={12} className="animate-spin text-purple-200" />
+                  <RefreshCw size={12} className="animate-spin text-indigo-200" />
                   <span>Processing...</span>
                 </>
               ) : (
@@ -279,7 +279,7 @@ export default function BusinessIntelligencePortal() {
         <div className="border border-slate-900 bg-slate-950/60 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-slate-200 font-mono mb-4">
-              <Calendar size={13} className="text-purple-400" />
+              <Calendar size={13} className="text-indigo-400" />
               <span>SEASONAL ENVIRONMENT</span>
             </div>
 
@@ -294,16 +294,16 @@ export default function BusinessIntelligencePortal() {
 
                 <div className="grid grid-cols-2 gap-4 border-y border-slate-900 py-3 my-2">
                   <div>
-                    <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500 block">Multiplier</span>
+                    <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Multiplier</span>
                     <span className="text-xl font-bold text-emerald-400 font-mono">{activeSeason.multiplier}x</span>
                   </div>
                   <div>
-                    <span className="text-[8px] uppercase tracking-wider font-mono text-slate-500 block">Directives</span>
-                    <span className="text-[10px] font-bold text-slate-200 font-mono block truncate uppercase">{activeSeason.tone.split(",")[0]}</span>
+                    <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Directives</span>
+                    <span className="text-[11px] font-medium text-slate-200 block truncate uppercase">{activeSeason.tone.split(",")[0]}</span>
                   </div>
                 </div>
 
-                <div className="space-y-1.5 font-mono text-[9px] text-slate-400">
+                <div className="space-y-1.5 font-mono text-[10px] text-slate-400">
                   <div>
                     <span className="text-slate-600 mr-1.5">→</span>
                     <span className="font-bold text-slate-300">Directives:</span> {activeSeason.tone}
@@ -319,7 +319,7 @@ export default function BusinessIntelligencePortal() {
             )}
           </div>
 
-          <div className="text-[9px] text-slate-500 font-mono border-t border-slate-900/60 pt-3">
+          <div className="text-[10px] text-slate-500 font-mono border-t border-slate-900/60 pt-3">
             System calendar anchor: <span className="text-slate-300">14 June 2026</span>
           </div>
         </div>
@@ -328,13 +328,13 @@ export default function BusinessIntelligencePortal() {
         <div className="border border-slate-900 bg-slate-950/60 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-slate-200 font-mono mb-4">
-              <TrendingUp size={13} className="text-purple-400" />
+              <TrendingUp size={13} className="text-indigo-400" />
               <span>REVENUE OPPORTUNITIES</span>
             </div>
 
             {isLoadingOpps ? (
               <div className="flex flex-col items-center justify-center py-8 gap-2 font-mono text-[10px] text-slate-500">
-                <RefreshCw size={14} className="animate-spin text-purple-400" />
+                <RefreshCw size={14} className="animate-spin text-indigo-400" />
                 <span>Computing recovery pipeline...</span>
               </div>
             ) : opportunities.length === 0 ? (
@@ -348,11 +348,11 @@ export default function BusinessIntelligencePortal() {
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="text-[10px] font-bold text-slate-200 font-mono">{opp.title}</div>
-                        <p className="text-[8px] text-slate-500 font-mono mt-0.5 uppercase tracking-wide truncate max-w-[130px]">{opp.action}</p>
+                        <p className="text-[11px] text-slate-500 mt-0.5 uppercase tracking-wide truncate max-w-[130px]">{opp.action}</p>
                       </div>
                       <div className="text-right">
                         <div className="text-[10px] font-bold text-emerald-400 font-mono">{formatINR(opp.revenuePotential)}</div>
-                        <div className="text-[8px] text-slate-400 font-mono">Size: {opp.size}</div>
+                        <div className="text-[10px] text-slate-400 font-mono">Size: {opp.size}</div>
                       </div>
                     </div>
                   </div>
@@ -361,9 +361,9 @@ export default function BusinessIntelligencePortal() {
             )}
           </div>
 
-          <div className="text-[9px] text-slate-500 font-mono border-t border-slate-900/60 pt-3 flex justify-between">
+          <div className="text-[10px] text-slate-500 font-mono border-t border-slate-900/60 pt-3 flex justify-between">
             <span>Scan context: <span className="text-slate-300">{ingestBrand === "fitness-brand" ? "Fitness" : "Beauty"}</span></span>
-            <span className="text-purple-400">Real-time update</span>
+            <span className="text-indigo-400">Real-time update</span>
           </div>
         </div>
 

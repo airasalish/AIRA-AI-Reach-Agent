@@ -20,12 +20,10 @@ import { GuidedDemoSystem } from "@/components/GuidedDemoSystem";
 import BusinessOnboardingPortal from "@/components/BusinessOnboardingPortal";
 import TopCustomerSpotlight from "@/components/TopCustomerSpotlight";
 import {
-  AchievementsSection,
   AboutBuilderSection,
   AIRoadmapSection,
   KnownLimitationsSection,
   MegaFooter,
-  AttributionBar,
 } from "@/components/AiraShowcaseSections";
 import { SEED_SUGGESTIONS, type CampaignSuggestion } from "@/lib/campaign-suggestions";
 import {
@@ -156,7 +154,7 @@ interface PipelineData {
 
 function ThinkingDots() {
   return (
-    <span className="inline-flex items-center gap-1.5 ml-2 bg-indigo-500/10 rounded-full px-2 py-0.5 border border-indigo-500/20 text-[9px] font-mono text-indigo-400">
+    <span className="inline-flex items-center gap-1.5 ml-2 bg-indigo-500/10 rounded-full px-2 py-0.5 border border-indigo-500/20 text-[10px] font-mono text-indigo-400">
       <span className="flex h-1 w-1 relative">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
         <span className="relative inline-flex rounded-full h-1 w-1 bg-indigo-500"></span>
@@ -184,7 +182,7 @@ function StepIndicator({
       className={cn(
         "flex items-start gap-3 py-3.5 px-4 rounded-xl transition-all duration-500 border",
         isActive
-          ? "bg-indigo-950/10 border-indigo-500/30 shadow-[0_0_15px_rgba(99,102,241,0.05)]"
+          ? "bg-indigo-950/10 border-indigo-500/30"
           : "border-transparent",
         isDone && "opacity-60",
         isPending && "opacity-25"
@@ -195,7 +193,7 @@ function StepIndicator({
         className={cn(
           "w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 transition-all duration-300 border",
           isDone && "bg-emerald-950/40 border-emerald-500/30 text-emerald-400",
-          isActive && "bg-indigo-950/80 border-indigo-400/50 text-indigo-300 animate-pulse shadow-[0_0_10px_rgba(99,102,241,0.3)]",
+          isActive && "bg-indigo-950/80 border-indigo-400/50 text-indigo-300 animate-pulse",
           isPending && "bg-slate-950/40 border-slate-900 text-slate-600"
         )}
       >
@@ -256,8 +254,8 @@ function MetricCard({
         `delay-${delay}`
       )}
     >
-      <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-white/5 to-transparent rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-500" />
-      <p className="text-[10px] text-text-muted uppercase tracking-widest font-mono mb-2">
+      <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-white/5 to-transparent rounded-bl-full pointer-events-none transition-transform duration-500" />
+      <p className="text-[11px] text-text-muted uppercase tracking-wide mb-2">
         {label}
       </p>
       <p className={cn("text-3xl font-black tracking-tight", colorMap[color])}>{value}</p>
@@ -270,7 +268,7 @@ const TONE_CONFIG: Record<string, { color: string; bg: string; border: string; d
   friendly:      { color: "text-sky-400",    bg: "bg-sky-500/10",    border: "border-sky-500/20",    dot: "bg-sky-400" },
   urgent:        { color: "text-rose-400",   bg: "bg-rose-500/10",   border: "border-rose-500/20",   dot: "bg-rose-400" },
   exclusive:     { color: "text-amber-400",  bg: "bg-amber-500/10",  border: "border-amber-500/20",  dot: "bg-amber-400" },
-  informational: { color: "text-violet-400", bg: "bg-violet-500/10", border: "border-violet-500/20", dot: "bg-violet-400" },
+  informational: { color: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/20", dot: "bg-indigo-400" },
 };
 
 function VariantCard({
@@ -296,12 +294,12 @@ function VariantCard({
       className={cn(
         "w-full text-left rounded-2xl border transition-all duration-300 relative overflow-hidden group",
         isChosen
-          ? "border-purple-500/60 bg-gradient-to-b from-purple-950/30 to-slate-950/60 shadow-xl shadow-purple-950/40 ring-1 ring-purple-500/30"
+          ? "border-indigo-500/60 bg-gradient-to-b from-indigo-950/30 to-slate-950/60 shadow-xl ring-1 ring-indigo-500/30"
           : "border-slate-800/70 bg-slate-950/50 hover:border-slate-700/70 hover:bg-slate-900/60 hover:shadow-xl hover:-translate-y-0.5"
       )}
     >
       {/* Tone accent bar at top */}
-      <div className={cn("h-0.5 w-full", isChosen ? "bg-gradient-to-r from-purple-500 via-violet-400 to-purple-500" : `bg-gradient-to-r from-transparent via-[${tone.dot}]/40 to-transparent`)} />
+      <div className={cn("h-0.5 w-full", isChosen ? "bg-gradient-to-r from-indigo-500 via-indigo-400 to-indigo-500" : `bg-gradient-to-r from-transparent via-[${tone.dot}]/40 to-transparent`)} />
 
       {/* Shimmer on hover */}
       <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none" />
@@ -311,22 +309,22 @@ function VariantCard({
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
             {isChosen ? (
-              <div className="w-5 h-5 rounded-full bg-purple-500/30 border border-purple-400/80 flex items-center justify-center flex-shrink-0 shadow-[0_0_8px_rgba(168,85,247,0.4)]">
-                <CheckCircle2 size={11} className="text-purple-300" />
+              <div className="w-5 h-5 rounded-full bg-indigo-500/30 border border-indigo-400/80 flex items-center justify-center flex-shrink-0">
+                <CheckCircle2 size={11} className="text-indigo-300" />
               </div>
             ) : (
-              <div className="w-5 h-5 rounded-full border-2 border-slate-700 group-hover:border-purple-500/60 flex-shrink-0 transition-colors" />
+              <div className="w-5 h-5 rounded-full border-2 border-slate-700 group-hover:border-indigo-500/60 flex-shrink-0 transition-colors" />
             )}
             <div>
               <span className="text-sm font-bold text-white tracking-tight block">{variant.label}</span>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className={cn("w-1.5 h-1.5 rounded-full flex-shrink-0", tone.dot)} />
-                <span className={cn("text-[10px] font-mono uppercase tracking-wider", tone.color)}>{variant.tone}</span>
+                <span className={cn("text-[11px] uppercase tracking-wide", tone.color)}>{variant.tone}</span>
               </div>
             </div>
           </div>
           <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
-            <span className={cn("text-[9px] px-2 py-0.5 rounded-full border uppercase tracking-wider font-mono flex items-center gap-1", CHANNEL_COLORS[variant.channel])}>
+            <span className={cn("text-[11px] px-2 py-0.5 rounded-full border uppercase tracking-wide flex items-center gap-1", CHANNEL_COLORS[variant.channel])}>
               <ChannelIcon size={9} />
               {variant.channel}
             </span>
@@ -352,7 +350,7 @@ function VariantCard({
         {/* Footer */}
         <div className="mt-4 pt-3 border-t border-slate-800/50 flex items-center justify-between">
           {isChosen ? (
-            <span className="text-[10px] text-purple-400 font-mono font-bold flex items-center gap-1.5">
+            <span className="text-[10px] text-indigo-400 font-mono font-bold flex items-center gap-1.5">
               <CheckCircle2 size={11} />
               Selected variant
             </span>
@@ -471,39 +469,6 @@ function AnalyticsPanel({ analytics }: { analytics: CampaignAnalytics }) {
     </div>
   );
 }
-
-const warLogs = [
-  "Vercel deployment kept failing on build — had to switch to standalone output",
-  "API routes throwing fetch failed errors in production",
-  "Next.js App Router migration caused tons of import issues",
-  "TypeScript errors everywhere after adding new types",
-  "Path alias @/lib/utils not resolving properly",
-  "Missing dependencies breaking the build repeatedly",
-  "localStorage user name not persisting on refresh",
-  "Agent reasoning panel layout breaking on mobile",
-  "Telemetry stream logs not streaming in real-time",
-  "Callback simulation delays not working consistently",
-  "Message variant cards not highlighting selected state",
-  "Glassmorphism blur effects killing performance",
-  "Too many re-renders when agent was thinking",
-  "Goal suggestions dropdown overlapping other elements",
-  "Dark theme colors not consistent across phases",
-  "Launch button animation conflicting with state changes",
-  "Fake data seed not loading all 100 orders properly",
-  "Channel service simulation sometimes firing callbacks twice",
-  "Analytics numbers not updating after callbacks",
-  "Cursor Composer breaking layout when adding too many sections",
-  "Claude token limits forcing me to split prompts constantly",
-  "Trying to do everything in 3 days with no sleep",
-  "Balancing beautiful UI vs working backend logic",
-  "Over-engineering the Neural Core orb at 2 AM",
-  "Forgetting to close JSX tags multiple times",
-  "Fighting with Tailwind arbitrary values for glow effects",
-  "Deployment failed 7 times before it finally worked",
-  "Real-time telemetry looked fake until I added proper staggering",
-  "Human-in-the-loop approval flow was added last minute",
-  "Realizing I built something actually impressive in 72 hours"
-];
 
 // ============================================================
 // DYNAMIC CUSTOMER MATCHING (With Safe Fallback Dataset)
@@ -627,10 +592,10 @@ function SegmentRoutingPipelineSimulation({
     <section data-tour="pipeline-diagram" className="w-full py-10 mb-12">
       {/* ── Section header ── */}
       <div className="relative mb-8">
-        <div className="absolute -inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/25 to-transparent" />
+        <div className="absolute -inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/25 to-transparent" />
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-6">
           <div>
-            <h3 className="text-sm font-bold text-white uppercase tracking-widest font-mono flex items-center gap-2.5">
+            <h3 className="text-sm font-medium text-white uppercase tracking-wide flex items-center gap-2.5">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
@@ -657,15 +622,15 @@ function SegmentRoutingPipelineSimulation({
         <svg className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1000 300" preserveAspectRatio="none">
           <defs>
             <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.7" />
+              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.7" />
               <stop offset="100%" stopColor="#6366f1" stopOpacity="0.7" />
             </linearGradient>
             <linearGradient id="wg2" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#6366f1" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#ec4899" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#6366f1" stopOpacity="0.7" />
             </linearGradient>
             <linearGradient id="wg3" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#ec4899" stopOpacity="0.7" />
+              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.7" />
               <stop offset="100%" stopColor="#10b981" stopOpacity="0.7" />
             </linearGradient>
           </defs>
@@ -674,21 +639,21 @@ function SegmentRoutingPipelineSimulation({
           <path d="M 720 150 C 740 150, 750 70, 785 70" stroke="url(#wg3)" strokeWidth="1.5" fill="none" />
           <path d="M 720 150 H 785" stroke="url(#wg3)" strokeWidth="1.5" fill="none" />
           <path d="M 720 150 C 740 150, 750 230, 785 230" stroke="url(#wg3)" strokeWidth="1.5" fill="none" />
-          <circle r="3" fill="#a855f7"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 250 150 H 290" /></circle>
+          <circle r="3" fill="#6366f1"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 250 150 H 290" /></circle>
           <circle r="3" fill="#6366f1"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 545 150 H 590" /></circle>
-          <circle r="3" fill="#ec4899"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 720 150 C 740 150, 750 70, 785 70" /></circle>
+          <circle r="3" fill="#6366f1"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 720 150 C 740 150, 750 70, 785 70" /></circle>
           <circle r="3" fill="#3b82f6"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 720 150 H 785" /></circle>
           <circle r="3" fill="#10b981"><animateMotion dur="4s" repeatCount="indefinite" path="M 720 150 C 740 150, 750 230, 785 230" /></circle>
         </svg>
 
         {/* ── Column A: User Node ── */}
-        <div className="col-span-12 lg:col-span-3 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 backdrop-blur-sm relative flex flex-col overflow-hidden">
+        <div className="col-span-12 lg:col-span-3 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 relative flex flex-col overflow-hidden">
           {/* Subtle top glow bar */}
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
           <div className="p-5 flex flex-col flex-1">
             <div className="flex items-center justify-between mb-4">
-              <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest">User Node</p>
-              <span className="text-[9px] font-mono bg-purple-950/50 text-purple-300 border border-purple-800/40 px-1.5 py-0.5 rounded-md">LIVE FOCUS</span>
+              <p className="text-[11px] text-slate-500 uppercase tracking-wide">User Node</p>
+              <span className="text-[10px] font-mono bg-indigo-950/50 text-indigo-300 border border-indigo-800/40 px-1.5 py-0.5 rounded-md">LIVE FOCUS</span>
             </div>
 
             <div className="flex items-center gap-3 mb-5">
@@ -699,7 +664,7 @@ function SegmentRoutingPipelineSimulation({
                 <h4 className="font-bold text-white text-sm truncate leading-tight">{displayName}</h4>
                 <p className="text-[10px] text-slate-500 font-mono truncate mt-0.5">{activeCustomer?.email || "—"}</p>
                 {activeCustomer?.city && (
-                  <p className="text-[9px] text-slate-600 font-mono mt-0.5">{activeCustomer.city}</p>
+                  <p className="text-[10px] text-slate-600 font-mono mt-0.5">{activeCustomer.city}</p>
                 )}
               </div>
             </div>
@@ -715,7 +680,7 @@ function SegmentRoutingPipelineSimulation({
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-slate-500">Tier</span>
-                <span className={cn("text-[9px] px-1.5 py-0.5 rounded border font-bold uppercase", tierBadgeStyle)}>{tier}</span>
+                <span className={cn("text-[10px] px-1.5 py-0.5 rounded border font-bold uppercase", tierBadgeStyle)}>{tier}</span>
               </div>
             </div>
 
@@ -723,8 +688,8 @@ function SegmentRoutingPipelineSimulation({
             {activeCustomer && (
               <div className="mb-4">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] font-mono text-slate-600 uppercase">Engagement</span>
-                  <span className="text-[9px] font-mono text-slate-400">{engScore}/100</span>
+                  <span className="text-[11px] text-slate-600 uppercase">Engagement</span>
+                  <span className="text-[10px] font-mono text-slate-400">{engScore}/100</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-slate-800">
                   <div
@@ -735,21 +700,21 @@ function SegmentRoutingPipelineSimulation({
               </div>
             )}
 
-            <div className="text-[9px] font-mono text-indigo-400/70 bg-indigo-950/20 border border-indigo-900/30 rounded-lg px-2 py-1.5 mt-auto">
+            <div className="text-[10px] font-mono text-indigo-400/70 bg-indigo-950/20 border border-indigo-900/30 rounded-lg px-2 py-1.5 mt-auto">
               Selected from Customer Spotlight · scroll up to change
             </div>
           </div>
-          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-violet-500 border-2 border-slate-950 -translate-y-1/2 z-10 shadow-[0_0_8px_#7c3aed]" />
+          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-indigo-500 border-2 border-slate-950 -translate-y-1/2 z-10" />
         </div>
 
         {/* ── Column B: Behavior Track ── */}
-        <div className="col-span-12 lg:col-span-3 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 backdrop-blur-sm relative overflow-hidden">
+        <div className="col-span-12 lg:col-span-3 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 relative overflow-hidden">
           <div className="h-px w-full bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
           <div className="p-5 flex flex-col h-full gap-4">
-            <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest">Behavior Track</p>
+            <p className="text-[11px] text-slate-500 uppercase tracking-wide">Behavior Track</p>
 
             <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3">
-              <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest mb-2.5">Audience Insights</p>
+              <p className="text-[11px] text-slate-500 uppercase tracking-wide mb-2.5">Audience Insights</p>
               <ul className="space-y-2">
                 {insights.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-[11px] text-slate-300 font-mono">
@@ -761,7 +726,7 @@ function SegmentRoutingPipelineSimulation({
             </div>
 
             <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3">
-              <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest mb-3">Behavior Timeline</p>
+              <p className="text-[11px] text-slate-500 uppercase tracking-wide mb-3">Behavior Timeline</p>
               <div className="space-y-3">
                 {timeline.map((tick, i) => (
                   <div key={tick.label} className="flex items-start gap-2">
@@ -771,40 +736,40 @@ function SegmentRoutingPipelineSimulation({
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[11px] text-slate-200 font-mono leading-tight">{tick.label}</p>
-                      <p className="text-[9px] text-slate-500 font-mono">{tick.time}</p>
+                      <p className="text-[10px] text-slate-500 font-mono">{tick.time}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-violet-500 border-2 border-slate-950 -translate-y-1/2 z-10 shadow-[0_0_8px_#7c3aed]" />
+          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-indigo-500 border-2 border-slate-950 -translate-y-1/2 z-10" />
         </div>
 
         {/* ── Column C: AIRA Brain ── */}
         <div className="col-span-12 lg:col-span-2 flex flex-col items-center justify-center p-4 relative">
           <div className="relative w-full max-w-[140px] aspect-square flex items-center justify-center mx-auto">
             <div className="absolute inset-0 rounded-full border border-dashed border-indigo-500/25 animate-spin-slow" />
-            <div className="absolute inset-2 rounded-full border-2 border-double border-violet-400/30 animate-spin-reverse-slow" />
+            <div className="absolute inset-2 rounded-full border-2 border-double border-indigo-400/30 animate-spin-reverse-slow" />
             <div className="absolute inset-0 rounded-full bg-indigo-500/5 blur-xl" />
-            <div className="relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-[0_0_40px_rgba(99,102,241,0.5)] border border-white/10 hover:scale-105 transition-transform duration-300 cursor-default">
+            <div className="relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-indigo-600 via-indigo-600 to-indigo-600 flex items-center justify-center border border-white/10 transition-transform duration-300 cursor-default">
               <Brain size={28} className="text-white" />
             </div>
           </div>
-          <p className="mt-4 text-[10px] font-mono text-center text-indigo-300 uppercase tracking-wider leading-relaxed">
+          <p className="mt-4 text-[11px] text-center text-indigo-300 uppercase tracking-wide leading-relaxed">
             AIRA<br />Routing Engine
           </p>
-          <p className="mt-1 text-[9px] font-mono text-slate-600 text-center max-w-[120px] leading-tight">
+          <p className="mt-1 text-[10px] font-mono text-slate-600 text-center max-w-[120px] leading-tight">
             {engineStatus}
           </p>
-          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-emerald-500 border-2 border-slate-950 -translate-y-1/2 z-10 shadow-[0_0_8px_#10b981]" />
+          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-emerald-500 border-2 border-slate-950 -translate-y-1/2 z-10" />
         </div>
 
         {/* ── Column D: Gateway Routing Map ── */}
-        <div className="col-span-12 lg:col-span-4 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 backdrop-blur-sm overflow-hidden">
+        <div className="col-span-12 lg:col-span-4 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 overflow-hidden">
           <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent" />
           <div className="p-5 flex flex-col h-full">
-            <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest mb-4">Gateway Routing Map</p>
+            <p className="text-[11px] text-slate-500 uppercase tracking-wide mb-4">Gateway Routing Map</p>
             <div className="space-y-3 flex-1">
               {gatewayConfig.map((gateway) => (
                 <div
@@ -812,7 +777,7 @@ function SegmentRoutingPipelineSimulation({
                   className={cn(
                     "rounded-xl border p-3.5 font-mono text-xs transition-all duration-200",
                     gateway.color,
-                    gateway.isActive && "shadow-[0_0_20px_rgba(16,185,129,0.15)] border-emerald-700/60"
+                    gateway.isActive && " border-emerald-700/60"
                   )}
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -821,12 +786,12 @@ function SegmentRoutingPipelineSimulation({
                       <span className="font-bold tracking-tight">{gateway.name}</span>
                     </div>
                     {gateway.isActive && (
-                      <span className="text-[8px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/50 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                      <span className="text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/50 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
                         PREFERRED
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center justify-between text-[9px] opacity-70">
+                  <div className="flex items-center justify-between text-[10px] opacity-70">
                     <span>{gateway.protocol}</span>
                     <span className="flex items-center gap-1">
                       <span className={cn("font-semibold", gateway.isActive ? "opacity-100" : "")}>{gateway.status}</span>
@@ -837,7 +802,7 @@ function SegmentRoutingPipelineSimulation({
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[9px] font-mono text-slate-700 border-t border-slate-900 pt-3 leading-tight">
+            <p className="mt-4 text-[10px] font-mono text-slate-700 border-t border-slate-900 pt-3 leading-tight">
               AIRA routes messages through the customer&apos;s preferred channel. The other two are kept on standby.
             </p>
           </div>
@@ -860,8 +825,8 @@ function BuilderDossier() {
         className="w-full flex items-center justify-between px-6 py-4 text-left group hover:bg-slate-800/20 transition-colors"
       >
         <div className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center flex-shrink-0">
-            <Users size={13} className="text-purple-400" />
+          <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center flex-shrink-0">
+            <Users size={13} className="text-indigo-400" />
           </div>
           <div>
             <p className="text-sm font-bold text-white font-mono">About the Builder — Aira K. Salish</p>
@@ -882,13 +847,13 @@ function BuilderDossier() {
             {/* Avatar + tags */}
             <div className="lg:col-span-3 flex flex-col items-center text-center gap-4">
               <div className="relative group">
-                <div className="absolute -inset-1.5 bg-gradient-to-r from-purple-600 via-rose-500 to-indigo-500 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-500" />
+                <div className="absolute -inset-1.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-indigo-500 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-500" />
                 <div className="relative w-28 h-28 rounded-3xl overflow-hidden shadow-2xl border border-white/5">
                   <img src="/aira-new.jpg" alt="Aira K. Salish" className="w-full h-full object-cover" />
                 </div>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-mono tracking-widest bg-purple-950/50 border border-purple-800/40 text-purple-300 px-2.5 py-0.5 rounded-full uppercase font-bold block">
+                <span className="text-[11px] tracking-wide bg-indigo-950/50 border border-indigo-800/40 text-indigo-300 px-2.5 py-0.5 rounded-full uppercase font-medium block">
                   AI/ML Student
                 </span>
                 <p className="text-[10px] font-mono text-slate-500">SRMIST · CSE (AI/ML)</p>
@@ -905,7 +870,7 @@ function BuilderDossier() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 border border-slate-800 bg-slate-950/60 hover:text-purple-400 hover:border-purple-500/30 transition-all"
+                    className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 border border-slate-800 bg-slate-950/60 hover:text-indigo-400 hover:border-indigo-500/30 transition-all"
                   >
                     {l.label}
                   </a>
@@ -917,7 +882,7 @@ function BuilderDossier() {
             <div className="lg:col-span-9 space-y-5">
               <div>
                 <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">Aira K. Salish</h2>
-                <p className="text-xs font-mono text-purple-400 mt-1">Builder of AIRA · Xeno Engineering Internship Applicant 2026</p>
+                <p className="text-xs font-mono text-indigo-400 mt-1">Builder of AIRA · Xeno Engineering Internship Applicant 2026</p>
               </div>
 
               <ul className="space-y-2.5 font-mono text-xs text-slate-300 leading-relaxed">
@@ -930,7 +895,7 @@ function BuilderDossier() {
                   { label: "Open Source", value: <>GSSoC contributor · Graduate of <span className="text-emerald-400">CitiBridge</span> Program 2026 by Citibank.</> },
                 ].map((item) => (
                   <li key={item.label} className="flex items-start gap-2">
-                    <span className="text-purple-500 font-bold mt-0.5 flex-shrink-0">▪</span>
+                    <span className="text-indigo-500 font-bold mt-0.5 flex-shrink-0">▪</span>
                     <span><strong className="text-slate-200">{item.label}:</strong> {item.value}</span>
                   </li>
                 ))}
@@ -941,7 +906,7 @@ function BuilderDossier() {
                 <div><span className="text-slate-600 mr-2">→</span><strong className="text-slate-300">Vision:</strong> Engineering abstract concepts into products with real-world impact.</div>
               </div>
 
-              <blockquote className="border-l-2 border-purple-500 bg-purple-950/10 rounded-r-xl px-4 py-2.5 italic text-xs text-slate-400 font-mono">
+              <blockquote className="border-l-2 border-indigo-500 bg-indigo-950/10 rounded-r-xl px-4 py-2.5 italic text-xs text-slate-400 font-mono">
                 &ldquo;Building AI agents and systems that bridge the gap between abstract innovation and deterministic execution.&rdquo;
               </blockquote>
             </div>
@@ -983,6 +948,8 @@ export default function HomePage() {
   const [isObservabilityOpen, setIsObservabilityOpen] = useState(false);
   const [selectedSpotlightCustomer, setSelectedSpotlightCustomer] = useState<any>(null);
   const [pastCampaigns, setPastCampaigns] = useState<Campaign[]>([]);
+  const importCount: number =
+    importResult?.importedCustomers?.length ?? importResult?.customersAdded ?? 0;
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
   // Fetch data-driven campaign suggestions whenever the customer base changes
@@ -1091,9 +1058,6 @@ export default function HomePage() {
   // Session Operator Name States
   const [isEditingName, setIsEditingName] = useState(false);
 
-  // "Issues I Faced" Sidebar State
-  const [isWarLogsOpen, setIsWarLogsOpen] = useState(false);
-
   // First-Time Welcome Demo Modal State
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
 
@@ -1120,17 +1084,6 @@ export default function HomePage() {
       localStorage.setItem("aira_user_name", userName);
     }
   }, [userName]);
-
-  // "Issues I Faced" - Close sidebar with Escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isWarLogsOpen) {
-        setIsWarLogsOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [isWarLogsOpen]);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedText(goalText), 150);
@@ -1162,12 +1115,6 @@ export default function HomePage() {
     setShowDropdown(filtered.length > 0);
     setSelectedIndex(0);
   }, [debouncedText]);
-
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    setMousePos({ x: e.clientX, y: e.clientY });
-  };
 
   const handleTextareaChange = (value: string) => {
     setGoalText(value);
@@ -1616,207 +1563,53 @@ export default function HomePage() {
 
   const pipeline = getDynamicPipelineData();
 
-  const getBlobColors = () => {
-    switch (phase) {
-      case "thinking":
-        return {
-          blob1: "from-amber-500/15 to-yellow-600/5",
-          blob2: "from-violet-600/15 to-fuchsia-600/5",
-        };
-      case "results":
-        return {
-          blob1: "from-emerald-500/15 to-teal-600/5",
-          blob2: "from-indigo-600/20 to-violet-600/5",
-        };
-      default:
-        return {
-          blob1: "from-purple-600/15 to-rose-600/5",
-          blob2: "from-indigo-600/15 to-violet-600/5",
-        };
-    }
-  };
-  const blobs = getBlobColors();
-
   // ─── Render ───────────────────────────────────────────────────────────────
 
   return (
-    <div 
-      onMouseMove={handleMouseMove}
-      className="min-h-screen bg-canvas bg-grid relative overflow-x-hidden transition-colors duration-350"
-      style={{
-        ["--mouse-x" as any]: `${mousePos.x}px`,
-        ["--mouse-y" as any]: `${mousePos.y}px`,
-      }}
-    >
-      {/* 2026 Ambient Shifting Mesh Gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className={`absolute -top-[10%] -left-[10%] w-[40vw] h-[40vw] rounded-full bg-gradient-to-tr ${blobs.blob1} filter blur-[90px] animate-orb-one transition-all duration-1000`} />
-        <div className={`absolute top-[35%] -right-[10%] w-[35vw] h-[35vw] rounded-full bg-gradient-to-br ${blobs.blob2} filter blur-[90px] animate-orb-two transition-all duration-1000`} />
-      </div>
+    <div className="min-h-screen bg-canvas relative overflow-x-clip">
+      <div id="top" />
+      <header className="sticky top-0 z-50 w-full header-glass">
+        <div className="max-w-6xl mx-auto h-14 px-6 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-2.5">
+          <span className="w-7 h-7 rounded-md bg-indigo-600 flex items-center justify-center text-white text-sm font-semibold">A</span>
+          <span className="font-semibold text-white tracking-tight">AIRA</span>
+          <span className="hidden sm:inline text-sm text-slate-500">Reach Agent</span>
+        </a>
 
+        <div className="flex items-center gap-4">
+      {/* Header controls: decision log and campaign history */}
+        <div data-tour="control-toolbar" className="flex items-center gap-2">
+          {/* What AIRA Did Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsObservabilityOpen(!isObservabilityOpen)}
+            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-white/10 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors group"
+            title="See every decision AIRA made — segment picked, channel chosen, messages written"
+          >
+            <TerminalIcon size={14} className={cn("text-indigo-400 transition-transform", isObservabilityOpen && "animate-pulse")} />
+            <span className="hidden lg:inline">Decision log</span>
+          </button>
 
-      {/* Sharp Premium Radial Pointer Light Overlay */}
-      <div 
-        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
-        style={{
-          background: `radial-gradient(280px circle at var(--mouse-x) var(--mouse-y), rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 100%)`
-        }}
-      />
+          {/* Campaign History Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsHistoryOpen(!isHistoryOpen)}
+            className={cn(
+              "flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-sm transition-colors group",
+              pastCampaigns.length > 0
+                ? "border-white/10 text-slate-200 hover:text-white hover:bg-white/5"
+                : "border-white/10 text-slate-400 hover:text-white hover:bg-white/5"
+            )}
+            title="View all past campaigns"
+          >
+            <BarChart3 size={14} className={cn("transition-transform", pastCampaigns.length > 0 ? "text-emerald-400" : "text-slate-500")} />
+            <span className="hidden lg:inline">Campaign History</span>
+            {pastCampaigns.length > 0
+              ? <span className="text-xs bg-white/10 text-slate-200 rounded px-1.5 tabular-nums">{pastCampaigns.length}</span>
+              : <span className="text-xs text-slate-500 tabular-nums">0</span>
+            }
+          </button>
 
-      {/* ============================================================
-          SECTION 2: FULL-SCREEN BRANDING LANDING TAKEOVER (100vh Takeover)
-          ============================================================ */}
-      <section data-tour="platform-takeover" className="w-screen h-screen min-h-screen bg-slate-950 relative flex flex-col justify-between items-center overflow-hidden p-8 md:p-16 border-b border-purple-500/10 z-10">
-        
-        {/* Deep Field Ambient Grid Mask */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#090d16_1px,transparent_1px),linear-gradient(to_bottom,#090d16_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,transparent_15%,#000_75%)] opacity-60 pointer-events-none" />
-
-        {/* Floating AI Agent Badges in background grid */}
-        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-          {/* Segment Agent */}
-          <div className="absolute top-[20%] left-[10%] md:left-[15%] p-3.5 rounded-xl border border-slate-800/80 bg-slate-950/60 backdrop-blur-md flex items-center gap-2.5 animate-bounce select-none" style={{ animationDuration: "7s" }}>
-            <span className="w-2 h-2 rounded-full bg-purple-500 shadow-[0_0_8px_#a855f7] animate-pulse" />
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest font-bold">Segment Agent · ACTIVE</span>
-          </div>
-          {/* Copy Agent */}
-          <div className="absolute top-[35%] right-[8%] md:right-[12%] p-3.5 rounded-xl border border-slate-800/80 bg-slate-950/60 backdrop-blur-md flex items-center gap-2.5 animate-bounce select-none" style={{ animationDuration: "9s" }}>
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse" />
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest font-bold">Copy Variant Node · IDLE</span>
-          </div>
-          {/* Channel Router */}
-          <div className="absolute bottom-[30%] left-[12%] md:left-[18%] p-3.5 rounded-xl border border-slate-800/80 bg-slate-950/60 backdrop-blur-md flex items-center gap-2.5 animate-bounce select-none" style={{ animationDuration: "8s" }}>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" />
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest font-bold">Channel Router · STANDBY</span>
-          </div>
-        </div>
-
-        {/* Center Premium Display Headers */}
-        <div className="relative z-10 w-full text-center mt-auto space-y-6">
-          {/* Soft radial gradient behind the wordmark */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-gradient-to-r from-violet-600/20 to-fuchsia-600/20 filter blur-[90px] pointer-events-none z-0" />
-          
-          {/* Orbiting agent dots with thin glowing trails */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] pointer-events-none z-0">
-            {/* Orbit 1 */}
-            <div className="absolute inset-0 animate-spin" style={{ animationDuration: "10s" }}>
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-purple-500 shadow-[0_0_8px_#a855f7]" />
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-6 bg-gradient-to-b from-purple-500/30 to-transparent -mt-5 rounded-full origin-bottom" />
-            </div>
-            {/* Orbit 2 */}
-            <div className="absolute inset-0 animate-spin" style={{ animationDuration: "16s", animationDirection: "reverse" }}>
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0.5 h-5 bg-gradient-to-t from-cyan-400/30 to-transparent -mb-4 rounded-full origin-top" />
-            </div>
-            {/* Orbit 3 */}
-            <div className="absolute inset-0 animate-spin" style={{ animationDuration: "22s" }}>
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 h-0.5 w-6 bg-gradient-to-r from-emerald-400/30 to-transparent -ml-5 rounded-full origin-right" />
-            </div>
-          </div>
-
-          <div className="relative z-10 space-y-6">
-            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500/10 to-rose-500/10 border border-purple-500/20 px-3.5 py-1.5 rounded-full backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-              <span className="text-[10px] font-mono tracking-[0.35em] uppercase text-slate-300 font-bold">
-                AI-Native CRM Platform
-              </span>
-            </div>
-            
-            <h1 className="text-8xl md:text-9xl font-black text-white tracking-tighter uppercase select-none bg-clip-text bg-gradient-to-b from-white via-white to-slate-700/30 filter drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-              AIRA
-            </h1>
-            
-            <p className="text-xs font-mono text-slate-400 tracking-wider max-w-md mx-auto leading-relaxed">
-              Type a goal. AIRA finds the right customers, writes their messages, picks the best channel, and shows you live delivery results.
-            </p>
-
-            {/* Launch Console CTA and scroll down guide */}
-            <div className="flex flex-col items-center gap-4 pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  document.getElementById("app-console")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="px-8 py-4 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-600 via-rose-500 to-indigo-600 hover:from-purple-500 hover:via-rose-400 hover:to-indigo-500 text-white transition-all duration-300 hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_35px_rgba(139,92,246,0.35)] hover:shadow-[0_0_50px_rgba(139,92,246,0.55)] flex items-center gap-2 border border-white/10 uppercase tracking-widest font-mono"
-              >
-                Open Campaign Console
-                <ArrowRight size={13} className="animate-pulse" />
-              </button>
-              
-              <div 
-                onClick={() => {
-                  document.getElementById("app-console")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity mt-6 cursor-pointer select-none"
-              >
-                <span className="text-[9px] font-mono tracking-widest uppercase text-slate-500">Scroll to explore</span>
-                <div className="w-5 h-8 border border-slate-800 rounded-full flex justify-center p-1 bg-slate-950/20">
-                  <div className="w-1.5 h-1.5 bg-purple-500 rounded-full animate-bounce" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 w-full max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-slate-900 pt-8 mt-auto text-left font-mono">
-          <div className="glass-panel glass-panel-hover rounded-xl p-4">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">SYSTEM TELEMETRY</p>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs text-slate-200 font-bold">DISPATCHER ACTIVE</span>
-            </div>
-            <p className="text-[9px] text-slate-500 mt-1">Uptime: 99.98% · 200/s rate</p>
-          </div>
-          
-          <div className="glass-panel glass-panel-hover rounded-xl p-4">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">REASONING CORE</p>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-xs text-slate-200 font-bold">GROQ LLAMA 3.3</span>
-            </div>
-            <p className="text-[9px] text-slate-500 mt-1">Token Latency: ~12ms · 70B</p>
-          </div>
-          
-          <div className="glass-panel glass-panel-hover rounded-xl p-4">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">DATA STORE</p>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse" />
-              <span className="text-xs text-slate-200 font-bold">IN-MEMORY STORE</span>
-            </div>
-            <p className="text-[9px] text-slate-500 mt-1">Import customers to activate</p>
-          </div>
-          
-          <div className="glass-panel glass-panel-hover rounded-xl p-4">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">ROUTING GATEWAYS</p>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
-              <span className="text-xs text-slate-200 font-bold">STANDBY DISPATCH</span>
-            </div>
-            <p className="text-[9px] text-slate-500 mt-1">WhatsApp / SMTP relays</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Ambient gradient ─────────────────────────────────────────────── */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          background: "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99,102,241,0.08) 0%, transparent 60%)",
-        }}
-      />
-
-      {/* Header Navbar — full viewport width, outside the constrained column */}
-      <header className="sticky top-0 z-50 w-full flex items-center justify-between py-3 px-6 header-glass mb-2">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ef4444] to-[#ec4899] flex items-center justify-center shadow-lg shadow-red-950/50 flex-shrink-0 border border-red-400/20">
-            <span className="text-white text-base">🍓</span>
-          </div>
-          <div>
-            <h2 className="font-bold text-white tracking-tight text-sm flex items-center gap-1.5">
-              AIRA <span className="text-[9px] px-1.5 py-0.5 rounded-full border border-purple-500/30 bg-purple-950/40 text-purple-300 font-mono leading-none">CRM</span>
-            </h2>
-            <p className="text-[9px] text-slate-500 font-mono leading-none">Reach Agent</p>
-          </div>
         </div>
 
         {/* Session Operator Name - with edit capability and persistence */}
@@ -1834,14 +1627,13 @@ export default function HomePage() {
   }}
   onBlur={() => setIsEditingName(false)}
   placeholder="Enter your name"
-  
-  // CHANGED HERE: Replaced text-text-primary with text-slate-900 to ensure crisp visibility
-  className="text-sm bg-white border border-purple-500/50 rounded-lg px-3 py-1.5 text-slate-900 outline-none focus:ring-1 focus:ring-purple-500 font-mono"
+
+  className="text-sm bg-white border border-indigo-500/50 rounded-lg px-3 py-1.5 text-slate-900 outline-none focus:ring-1 focus:ring-indigo-500 font-mono"
   autoFocus
 />
               <button
                 onClick={() => setIsEditingName(false)}
-                className="text-xs text-purple-400 hover:text-purple-300 transition-colors"
+                className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
               >
                 save
               </button>
@@ -1856,7 +1648,7 @@ export default function HomePage() {
                   </span>
                   <button
                     onClick={() => setIsEditingName(true)}
-                    className="text-[10px] text-slate-500 hover:text-purple-400 transition-colors font-mono"
+                    className="text-[10px] text-slate-500 hover:text-indigo-400 transition-colors font-mono"
                     title="Edit name"
                   >
                     edit
@@ -1865,92 +1657,98 @@ export default function HomePage() {
               ) : (
                 <button
                   onClick={() => setIsEditingName(true)}
-                  className="text-xs text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors"
+                  className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-colors whitespace-nowrap"
+                  title="Set your name"
                 >
-                  <span>+</span> add your name
+                  <Users size={12} /> <span className="hidden sm:inline">Set your name</span>
                 </button>
               )}
             </div>
           )}
         </div>
+        </div>
+        </div>
       </header>
 
-<div id="app-console" className="relative z-10 max-w-5xl mx-auto px-4">
+      {/* Hero */}
+      <section data-tour="platform-takeover" className="relative z-10 border-b border-white/5">
+        <div className="max-w-4xl mx-auto px-6 pt-20 md:pt-28 pb-14 text-center">
+          <p className="text-sm font-medium text-indigo-300">AI campaign builder for customer outreach</p>
+          <h1 className="mt-4 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.08]">
+            From a campaign goal to a launched campaign
+          </h1>
+          <p className="mt-6 text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Describe what you want in plain English. AIRA selects the audience, drafts message variants,
+            chooses the channel, and tracks delivery.
+          </p>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => document.getElementById("app-console")?.scrollIntoView({ behavior: "smooth" })}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white transition-colors"
+            >
+              Open the console
+              <ArrowRight size={16} />
+            </button>
+            <a
+              href="https://github.com/airasalish/AIRA-AI-Reach-Agent"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center h-11 px-5 rounded-lg border border-white/10 text-sm font-medium text-slate-200 hover:bg-white/5 transition-colors"
+            >
+              View source
+            </a>
+          </div>
+        </div>
 
-  {/* ============================================================
-      ONE PROMPT, FULL CAMPAIGN CORE HEADER + VIDEO LAYER
-      ============================================================ */}
-  <div className="w-full my-12 animate-fade-in">
-    <div className="text-center mb-6">
-      <div className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full mb-4">
-        <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse" />
-        <span className="text-[10px] font-mono tracking-wider text-purple-400 uppercase">AIRA · AI Reach Agent · Campaign Engine</span>
-      </div>
-      <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
-        One Prompt, <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Full Campaign</span>
-      </h1>
-      <p className="text-sm md:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        Import a customer dataset, describe what you want to achieve, and AIRA handles the rest — segmentation, copywriting, channel routing, and live delivery tracking.
-      </p>
-    </div>
-    
-    {/* ============================================================
-        PREMIUM CHASSIS LIVE ANIMATION DECK (Direct Core Track)
-        ============================================================ */}
-    <div className="glass-panel rounded-2xl overflow-hidden shadow-2xl max-w-4xl mx-auto mt-8 transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_0_35px_rgba(139,92,246,0.15)]">
-      {/* OS Window header */}
-      <div className="bg-slate-900/90 px-4 py-2.5 border-b border-slate-950 flex items-center justify-between select-none">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] opacity-90 shadow-[0_0_6px_#ff5f56]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] opacity-90 shadow-[0_0_6px_#ffbd2e]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] opacity-90 shadow-[0_0_6px_#27c93f]" />
-        </div>
-        <span className="text-[10px] font-mono text-slate-400 tracking-wider">aira_orchestrator_node_0x416.mp4</span>
-        <div className="w-12 text-right">
-          <span className="text-[8px] font-mono bg-purple-950 border border-purple-900/40 text-purple-400 px-1.5 py-0.5 rounded uppercase tracking-wider font-bold">1080p</span>
-        </div>
-      </div>
-      <video 
-        src="/s.mp4"
-        className="w-full aspect-video object-cover block" 
-        autoPlay={true}
-        loop={true}
-        muted={true}
-        playsInline={true}
-        controls={false}
-        preload="auto"
-      >
-        <p className="text-center p-8 font-mono text-xs text-slate-500">
-          // BROWSER RENDER ERROR: Asset file path cannot be resolved.
-        </p>
-      </video>
-    </div>
-    
-    <p className="text-center font-mono text-[10px] text-slate-500 mt-3 uppercase tracking-wider">
-      // recorded at SRMIST during development · all campaign logic runs live
-    </p>
-    
+        <dl className="max-w-5xl mx-auto px-6 pb-16 grid grid-cols-2 md:grid-cols-4 gap-y-4">
+          {[
+            {
+              label: "Audience",
+              value: importCount > 0 ? `${importCount.toLocaleString()} customers` : "No data loaded",
+              sub: importCount > 0 ? "Ready to segment" : "Load a demo dataset to begin",
+            },
+            { label: "Model", value: "Llama 3.3 70B", sub: "Served by Groq" },
+            { label: "Channels", value: "WhatsApp, email, SMS", sub: "Delivery is simulated" },
+            {
+              label: "This session",
+              value: `${pastCampaigns.length} campaign${pastCampaigns.length === 1 ? "" : "s"}`,
+              sub: pastCampaigns.length > 0 ? "Open history to review" : "None launched yet",
+            },
+          ].map((item) => (
+            <div key={item.label} className="px-4 md:border-l md:first:border-l-0 border-white/10 text-left">
+              <dt className="text-xs font-medium text-slate-500">{item.label}</dt>
+              <dd className="mt-1 text-sm font-medium text-slate-100">{item.value}</dd>
+              <dd className="text-xs text-slate-500">{item.sub}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+
+
+<div id="app-console" className="relative z-10 max-w-5xl mx-auto px-4 scroll-mt-14">
+
+  <div className="pt-20 pb-8 text-center">
+    <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">Build a campaign</h2>
+    <p className="mt-2 text-slate-400">Load customers, describe a goal, review what AIRA proposes, then launch.</p>
   </div>
 
-  {/* ── How it works strip ── */}
-  <div className="flex flex-wrap items-center justify-center gap-3 text-[10px] font-mono text-slate-500 mb-8 animate-fade-in">
+  <ol className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px mb-10 rounded-xl overflow-hidden border border-white/10 bg-white/10">
     {[
-      { n: "1", label: "Load customer data" },
-      { n: "2", label: "Describe your goal" },
-      { n: "3", label: "AIRA builds the audience" },
-      { n: "4", label: "AI writes the messages" },
-      { n: "5", label: "Routed to preferred channel" },
-      { n: "6", label: "Live delivery tracking" },
-    ].map((step, i, arr) => (
-      <Fragment key={step.n}>
-        <span className="flex items-center gap-1.5">
-          <span className="w-5 h-5 rounded-full border border-purple-800/60 bg-purple-950/40 text-purple-400 font-bold flex items-center justify-center text-[9px]">{step.n}</span>
-          <span className="text-slate-400">{step.label}</span>
-        </span>
-        {i < arr.length - 1 && <span className="text-slate-700 hidden sm:inline">→</span>}
-      </Fragment>
+      "Load customer data",
+      "Describe your goal",
+      "Audience is selected",
+      "Messages are drafted",
+      "Channel is chosen",
+      "Delivery is tracked",
+    ].map((label, i) => (
+      <li key={label} className="bg-canvas px-4 py-3">
+        <span className="text-xs text-slate-500 tabular-nums">Step {i + 1}</span>
+        <p className="mt-0.5 text-sm text-slate-200">{label}</p>
+      </li>
     ))}
-  </div>
+  </ol>
 
   {/* ============================================================
       AI BUSINESS ONBOARDING PORTAL (Inputs, Intelligence Report)
@@ -1986,32 +1784,26 @@ export default function HomePage() {
 {(isIdle || isThinking) && (
   <section data-tour="goal-input" className="mb-8 animate-slide-up delay-100">
     
-    {/* MAIN SECTION LABEL */}
     <div className="text-center mb-6">
-      <div className="inline-flex items-center gap-2 bg-purple-500/20 border border-purple-500/40 px-4 py-1.5 rounded-full mb-3">
-        <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
-        <span className="text-[11px] font-mono tracking-wider text-purple-300 uppercase font-bold">Step 2 — Describe your campaign goal</span>
-      </div>
-      <h2 className="text-2xl md:text-3xl font-bold text-white">
-        What do you want to <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">achieve?</span>
-      </h2>
-      <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-        Plain English works. AIRA will figure out who to reach, what to say, and how to send it.
+      <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">Describe your campaign goal</h2>
+      <p className="mt-2 text-slate-400">
+        Plain English works. AIRA decides who to reach, what to say and which channel to use.
       </p>
     </div>
-    
+
+    {/* Goal input */}
     {/* Main Input Text Box - BIGGER & MORE PROMINENT */}
     <div className={cn(
       "relative rounded-2xl border-2 transition-all duration-300 bg-slate-950/60 p-6",
       isThinking
-        ? "border-purple-500/60 shadow-[0_0_40px_rgba(168,85,247,0.25)]"
-        : "border-purple-500/30 hover:border-purple-500/60 hover:shadow-[0_0_30px_rgba(99,102,241,0.1)]"
+        ? "border-indigo-500/60"
+        : "border-indigo-500/30 hover:border-indigo-500/60"
     )}>
       
-      <div className="flex items-center gap-2.5 text-xs font-mono text-purple-400 font-bold uppercase tracking-widest mb-3">
-        <Brain size={13} className="text-purple-400 animate-pulse" />
+      <div className="flex items-center gap-2.5 text-xs text-indigo-400 font-medium uppercase tracking-wide mb-3">
+        <Brain size={13} className="text-indigo-400" />
         <span>Campaign goal</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse ml-1" />
+        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse ml-1" />
       </div>
 
       <textarea
@@ -2019,7 +1811,7 @@ export default function HomePage() {
         value={goalText}
         onChange={(e) => handleTextareaChange(e.target.value)}
         placeholder="e.g. Re-engage customers who haven't bought in 90 days with a 20% off win-back offer"
-        className="w-full min-h-[160px] bg-slate-900/60 border-2 border-slate-700 rounded-xl p-5 text-base font-mono text-white placeholder-slate-500 outline-none focus:border-purple-500/70 focus:ring-2 focus:ring-purple-500/20 resize-none transition-all relative z-10"
+        className="w-full min-h-[160px] bg-slate-900/60 border-2 border-slate-700 rounded-xl p-5 text-base text-white placeholder-slate-500 outline-none focus:border-indigo-500/70 focus:ring-2 focus:ring-indigo-500/20 resize-none transition-all relative z-10"
         onKeyDown={(e) => {
           if (showDropdown && dropdownMatches.length > 0) {
             if (e.key === "ArrowDown") {
@@ -2062,9 +1854,9 @@ export default function HomePage() {
                 key={i}
                 type="button"
                 onClick={() => handleTextareaChange(eg.text)}
-                className="text-xs text-slate-400 hover:text-purple-300 border border-slate-800/80 bg-slate-900/40 hover:bg-slate-900/80 rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5"
+                className="text-xs text-slate-400 hover:text-indigo-300 border border-slate-800/80 bg-slate-900/40 hover:bg-slate-900/80 rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5"
               >
-                <Sparkles size={10} className="text-purple-500/60" />
+                <Sparkles size={10} className="text-indigo-500/60" />
                 <span>{eg.label}</span>
               </button>
             ))}
@@ -2091,14 +1883,14 @@ export default function HomePage() {
       <ShimmerButton
         onClick={() => runAgent()}
         disabled={!goalText.trim() || isThinking}
-        background={goalText.trim() && !isThinking ? "rgba(139, 92, 246, 0.9)" : "rgba(30, 41, 59, 0.6)"}
+        background={goalText.trim() && !isThinking ? "rgba(99, 102, 241, 0.9)" : "rgba(30, 41, 59, 0.6)"}
         shimmerColor={goalText.trim() && !isThinking ? "#ffffff" : "rgba(255, 255, 255, 0.05)"}
         borderRadius="14px"
         className={cn(
           "w-full font-bold text-lg transition-all duration-200",
           "flex items-center justify-center gap-3 h-16 border border-white/15",
           goalText.trim() && !isThinking
-            ? "text-white glow-accent hover:scale-[1.02] active:scale-[0.98] btn-nudge"
+            ? "text-white"
             : "text-slate-400 cursor-not-allowed"
         )}
       >
@@ -2106,16 +1898,16 @@ export default function HomePage() {
           <>
             <span className="inline-flex gap-1.5 mr-2">
               {[0, 1, 2].map((i) => (
-                <span key={i} className="thinking-dot w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse" />
+                <span key={i} className="thinking-dot w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse" />
               ))}
             </span>
             <span className="text-base">Thinking…</span>
           </>
         ) : (
           <>
-            <Zap size={22} className="text-purple-300" />
+            <Zap size={22} className="text-indigo-300" />
             <span className="text-base">Build Campaign</span>
-            <ArrowRight size={18} className="text-purple-300" />
+            <ArrowRight size={18} className="text-indigo-300" />
           </>
         )}
       </ShimmerButton>
@@ -2123,8 +1915,8 @@ export default function HomePage() {
 
     {/* Autocomplete Suggestions */}
     {showDropdown && dropdownMatches.length > 0 && !isThinking && (
-      <div className="w-full mt-4 bg-slate-950 border border-purple-500/30 rounded-xl shadow-2xl max-h-64 overflow-y-auto custom-scrollbar divide-y divide-purple-900/30 animate-fade-in">
-        <div className="bg-purple-950/30 px-4 py-2.5 text-xs text-purple-300 font-mono font-bold uppercase tracking-wider flex items-center gap-2">
+      <div className="w-full mt-4 bg-slate-950 border border-indigo-500/30 rounded-xl shadow-2xl max-h-64 overflow-y-auto custom-scrollbar divide-y divide-indigo-900/30 animate-fade-in">
+        <div className="bg-indigo-950/30 px-4 py-2.5 text-xs text-indigo-300 font-medium uppercase tracking-wide flex items-center gap-2">
           <Sparkles size={12} />
           {dropdownMatches.length} suggestion{dropdownMatches.length !== 1 ? "s" : ""} · ↑ ↓ to navigate · Enter to use
         </div>
@@ -2139,8 +1931,8 @@ export default function HomePage() {
               setTimeout(() => runAgent(suggestion.text), 100);
             }}
             className={cn(
-              "w-full text-left px-4 py-3 hover:bg-purple-500/10 transition-all border-b border-purple-500/5 block font-mono",
-              idx === selectedIndex && "bg-purple-500/10 border-l-2 border-l-purple-500 pl-3.5"
+              "w-full text-left px-4 py-3 hover:bg-indigo-500/10 transition-all border-b border-indigo-500/5 block font-mono",
+              idx === selectedIndex && "bg-indigo-500/10 border-l-2 border-l-indigo-500 pl-3.5"
             )}
           >
             <div className="font-bold text-sm text-white mb-0.5 tracking-tight">
@@ -2423,7 +2215,7 @@ export default function HomePage() {
               <div className="rounded-xl border border-slate-800/70 bg-slate-900/40 px-4 py-3 space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-                  <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">Two-Service Callback Loop</span>
+                  <span className="text-[11px] font-medium text-emerald-400 uppercase tracking-wide">Two-Service Callback Loop</span>
                 </div>
                 <p className="text-[11px] text-slate-300 leading-relaxed font-sans">
                   On launch, the CRM dispatches each message to a <span className="text-emerald-400">separate channel service</span>. That service simulates delivery, then posts events back to <code className="text-slate-400 font-mono bg-slate-950/60 px-1 rounded">/api/receipts</code> — updating delivered, opened, and clicked counts in real time, mirroring how providers like Twilio and SendGrid work.
@@ -2465,7 +2257,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={launchCampaign}
-              className="btn-nudge w-full py-4 rounded-xl font-semibold text-base bg-gradient-to-r from-accent via-indigo-500 to-violet-600 hover:from-accent-bright hover:via-indigo-400 hover:to-violet-500 text-white transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] glow-accent flex items-center justify-center gap-2 border border-white/10 shadow-lg shadow-indigo-900/30 font-mono text-sm uppercase tracking-wider"
+              className="w-full py-4 rounded-xl font-semibold text-base bg-gradient-to-r from-accent via-indigo-500 to-indigo-600 hover:from-accent-bright hover:via-indigo-400 hover:to-indigo-500 text-white transition-all duration-200 flex items-center justify-center gap-2 border border-white/10 shadow-lg text-sm uppercase tracking-wide"
             >
               Launch Campaign
               <ArrowRight size={16} className="animate-pulse" />
@@ -2489,61 +2281,13 @@ export default function HomePage() {
           <button
             type="button"
             onClick={reset}
-            className="w-full py-3 rounded-xl text-sm font-bold border border-purple-800/50 bg-purple-950/30 hover:bg-purple-900/40 text-purple-300 hover:text-purple-100 transition-all flex items-center justify-center gap-2 font-mono uppercase tracking-wider shadow-[0_0_16px_rgba(168,85,247,0.1)] hover:shadow-[0_0_24px_rgba(168,85,247,0.2)]"
+            className="w-full py-3 rounded-xl text-sm font-medium border border-indigo-800/50 bg-indigo-950/30 hover:bg-indigo-900/40 text-indigo-300 hover:text-indigo-100 transition-all flex items-center justify-center gap-2 uppercase tracking-wide"
           >
             <RefreshCw size={14} />
             Start a New Campaign
           </button>
         </section>
       )}
-
-      {/* Right-Rail Consolidated Sidebar Controls Toolbar */}
-      <div data-tour="control-toolbar" className="fixed right-0 top-[35%] z-50 flex flex-col items-end gap-3 pointer-events-auto">
-        {/* What AIRA Did Trigger */}
-        <button
-          type="button"
-          onClick={() => setIsObservabilityOpen(!isObservabilityOpen)}
-          className="flex items-center gap-2 px-3 py-2.5 rounded-l-xl border border-r-0 border-indigo-800/60 bg-indigo-950/60 font-mono text-xs text-indigo-300 hover:text-white transition-all hover:bg-indigo-900/60 shadow-2xl group"
-          title="See every decision AIRA made — segment picked, channel chosen, messages written"
-        >
-          <TerminalIcon size={14} className={cn("text-indigo-400 group-hover:scale-110 transition-transform", isObservabilityOpen && "animate-pulse")} />
-          <span className="hidden sm:inline font-bold">What AIRA Did</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-        </button>
-
-        {/* Issues I Faced Trigger */}
-        <button
-          type="button"
-          onClick={() => setIsWarLogsOpen(!isWarLogsOpen)}
-          className="flex items-center gap-2 px-3 py-2.5 rounded-l-xl border border-r-0 border-amber-800/60 bg-amber-950/40 font-mono text-xs text-amber-300 hover:text-white transition-all hover:bg-amber-900/40 shadow-2xl group"
-          title="See build errors and known issues"
-        >
-          <AlertCircle size={14} className="text-amber-400 group-hover:scale-110 transition-transform" />
-          <span className="hidden sm:inline font-bold">Issues I Faced</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-        </button>
-
-        {/* Campaign History Trigger */}
-        <button
-          type="button"
-          onClick={() => setIsHistoryOpen(!isHistoryOpen)}
-          className={cn(
-            "flex items-center gap-2 px-3 py-2.5 rounded-l-xl border border-r-0 font-mono text-xs transition-all shadow-2xl group",
-            pastCampaigns.length > 0
-              ? "border-emerald-800/60 bg-emerald-950/40 text-emerald-300 hover:text-white hover:bg-emerald-900/40"
-              : "border-slate-800/40 bg-slate-950/30 text-slate-600 hover:text-slate-400 hover:bg-slate-900/40"
-          )}
-          title="View all past campaigns"
-        >
-          <BarChart3 size={14} className={cn("group-hover:scale-110 transition-transform", pastCampaigns.length > 0 ? "text-emerald-400" : "text-slate-600")} />
-          <span className="hidden sm:inline font-bold">Campaign History</span>
-          {pastCampaigns.length > 0
-            ? <span className="text-[10px] bg-emerald-900/60 border border-emerald-700/50 text-emerald-300 rounded-full px-1.5 font-bold">{pastCampaigns.length}</span>
-            : <span className="text-[10px] text-slate-700 font-mono">0</span>
-          }
-        </button>
-
-      </div>
 
       <div data-tour="observability-stack">
         <TelemetryDashboard 
@@ -2562,10 +2306,9 @@ export default function HomePage() {
               </div>
 
       {/* ============================================================
-          PORTFOLIO SHOWCASE BLOCK (UNLOCKED & ALWAYS VISIBLE)
+          ROADMAP, BUILDER AND KNOWN LIMITATIONS
           ============================================================ */}
       <div data-tour="showcase-sections" className="w-full space-y-12 mt-12 animate-fade-in">
-        <AchievementsSection />
         <AIRoadmapSection />
 
         {/* ── About the Builder (collapsible) ── */}
@@ -2579,69 +2322,10 @@ export default function HomePage() {
 
 
       {/* ============================================================
-         COLLAPSIBLE RIGHT SIDEBAR - ISSUES I FACED
-         ============================================================ */}
-      <div
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-black/95 backdrop-blur-xl border-l border-purple-500/30 shadow-2xl shadow-purple-500/20 z-50 transition-transform duration-300 ease-out ${
-          isWarLogsOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        {/* Sidebar Header */}
-        <div className="flex items-center justify-between p-5 border-b border-purple-500/30 bg-gradient-to-r from-purple-950/50 to-transparent">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-rose-600 flex items-center justify-center">
-              <AlertCircle size={15} className="text-white animate-pulse" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-white">Issues I Faced</h3>
-              <p className="text-[10px] text-purple-400">real problems, real fixes · 72 hours of building</p>
-            </div>
-          </div>
-          <button
-            onClick={() => setIsWarLogsOpen(false)}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 transition-colors flex items-center justify-center text-slate-400 hover:text-white"
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Sidebar Content - Scrollable Logs */}
-        <div className="h-[calc(100%-80px)] overflow-y-auto p-4 space-y-2">
-          <div className="text-[10px] text-purple-400/70 mb-3 font-mono border-b border-purple-500/20 pb-2">
-            {"// every error, bug, and late-night fix that got us here"}
-          </div>
-          {warLogs.map((log, idx) => (
-            <div
-              key={idx}
-              className="group flex items-start gap-3 p-3 rounded-lg bg-white/5 hover:bg-purple-500/10 transition-all border border-transparent hover:border-purple-500/30"
-            >
-              <span className="text-xs text-purple-400 font-mono mt-0.5">#{idx + 1}</span>
-              <p className="text-xs text-slate-300 font-mono leading-relaxed flex-1">
-                {log}
-              </p>
-              <span className="text-[10px] text-purple-500/50 opacity-0 group-hover:opacity-100 transition-opacity">
-                🐞
-              </span>
-            </div>
-          ))}
-          
-          {/* Footer note */}
-          <div className="mt-6 pt-4 border-t border-purple-500/20 text-center">
-            <p className="text-[10px] text-slate-500 font-mono">
-              built with ❤️ + caffeine + pure stubbornness
-            </p>
-            <p className="text-[9px] text-purple-600/50 mt-1">
-              bugs smashed: {warLogs.length} | nights slept: 1.5
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* ============================================================
           CAMPAIGN HISTORY DRAWER
           ============================================================ */}
       <div
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-black/95 backdrop-blur-xl border-l border-emerald-500/30 shadow-2xl shadow-emerald-500/10 z-50 transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-black/95 border-l border-emerald-500/30 shadow-2xl z-50 transition-transform duration-300 ease-out ${
           isHistoryOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -2683,10 +2367,10 @@ export default function HomePage() {
                   </div>
                   <div className="flex flex-col items-end gap-1 flex-shrink-0">
                     {isActive && (
-                      <span className="text-[9px] bg-emerald-950/60 text-emerald-300 border border-emerald-700/50 px-1.5 py-0.5 rounded font-mono uppercase tracking-wider">Live</span>
+                      <span className="text-[11px] bg-emerald-950/60 text-emerald-300 border border-emerald-700/50 px-1.5 py-0.5 rounded uppercase tracking-wide">Live</span>
                     )}
                     <span className={cn(
-                      "text-[9px] px-1.5 py-0.5 rounded font-mono uppercase tracking-wider border",
+                      "text-[11px] px-1.5 py-0.5 rounded uppercase tracking-wide border",
                       CHANNEL_COLORS[c.chosenChannel]
                     )}>{c.chosenChannel}</span>
                   </div>
@@ -2699,7 +2383,7 @@ export default function HomePage() {
                     { label: "Clicked", value: a?.clicked ?? "—" },
                   ].map(({ label, value }) => (
                     <div key={label} className="text-center">
-                      <p className="text-[9px] text-slate-500 font-mono uppercase tracking-wider">{label}</p>
+                      <p className="text-[11px] text-slate-500 uppercase tracking-wide">{label}</p>
                       <p className="text-sm font-bold text-white mt-0.5">{value}</p>
                     </div>
                   ))}
@@ -2712,7 +2396,7 @@ export default function HomePage() {
                     />
                   </div>
                 )}
-                <p className="text-[9px] text-slate-600 font-mono mt-1.5">
+                <p className="text-[10px] text-slate-600 font-mono mt-1.5">
                   {new Date(c.createdAt).toLocaleString("en-IN", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}
                   {a ? ` · ${Math.round(a.deliveryRate * 100)}% delivery` : ""}
                 </p>
@@ -2722,25 +2406,21 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 2026 Welcome Modal for first-time users */}
+      {/* Welcome modal for first-time visitors */}
       {showWelcomeModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 backdrop-blur-md transition-all duration-300 animate-fade-in">
-          <div className="relative w-full max-w-lg mx-4 bg-slate-950/90 border border-purple-500/20 rounded-2xl p-8 shadow-[0_0_50px_rgba(168,85,247,0.15)] backdrop-blur-xl animate-slide-up">
-            {/* Ambient background glow inside the modal */}
-            <div className="absolute top-0 left-1/2 w-48 h-48 bg-purple-600/10 rounded-full blur-[60px] -translate-x-1/2 pointer-events-none" />
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 transition-all duration-300 animate-fade-in">
+          <div className="relative w-full max-w-lg mx-4 bg-slate-950 border border-white/10 rounded-2xl p-8 animate-slide-up">
             
             <div className="flex flex-col items-center text-center relative z-10">
               {/* Brand mark */}
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ef4444] to-[#ec4899] flex items-center justify-center shadow-lg shadow-red-950/50 border border-red-400/20 mb-6 animate-bounce">
-                <span className="text-3xl">🍓</span>
+              <div className="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center mb-6">
+                <span className="text-xl font-semibold text-white">A</span>
               </div>
               
-              <h2 className="text-2xl font-black text-white tracking-tight mb-3">
+              <h2 className="text-2xl font-semibold text-white tracking-tight mb-3">
                 Welcome to AIRA
               </h2>
-              <p className="text-sm text-purple-300 font-mono mb-4 text-[10px] tracking-widest uppercase">
-                AI-Native Campaign Engine
-              </p>
+
               
               <p className="text-slate-300 text-sm leading-relaxed mb-8 max-w-sm">
                 Type a campaign goal in plain English. AIRA picks the right customers, writes the messages, routes them through the best channel, and shows you live delivery results.
@@ -2754,9 +2434,9 @@ export default function HomePage() {
                     setShowWelcomeModal(false);
                     setGuidedDemo(true);
                   }}
-                  className="flex-1 py-3 px-5 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600 to-rose-600 hover:from-purple-500 hover:to-rose-500 text-white transition-all duration-200 shadow-lg shadow-purple-900/30 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="flex-1 py-3 px-5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-indigo-600 hover:from-indigo-500 hover:to-indigo-500 text-white transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
                 >
-                  Take the Guided Tour
+                  Take the tour
                 </button>
                 <button
                   onClick={() => {
@@ -2765,7 +2445,7 @@ export default function HomePage() {
                   }}
                   className="flex-1 py-3 px-5 rounded-xl font-semibold text-sm border border-slate-800 bg-slate-950/40 text-slate-400 hover:text-slate-200 transition-all hover:bg-slate-900/60"
                 >
-                  Skip — I'll type my own goal
+                  Skip for now
                 </button>
               </div>
             </div>
@@ -2773,122 +2453,7 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* ============================================================
-          DATA INGESTION PORTAL (Import Panel) - COMMENTED OUT
-          ============================================================ */}
-      {false && (
-      <section className="border-t border-slate-900 bg-slate-950/40 backdrop-blur-sm py-10 px-4 md:px-8 select-none">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-slate-900">
-            <div>
-              <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-                Data Ingestion Portal
-              </h2>
-              <p className="text-xs text-text-muted mt-1 font-mono">
-                Paste or upload your customer list — AIRA uses it to segment, score, and target your campaign.
-              </p>
-            </div>
-            
-            {/* Status indicators */}
-            <div className="flex items-center gap-3">
-              <div className="bg-slate-900/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-[10px] font-mono text-slate-400">
-                Safe Limit: <span className="text-rose-400 font-bold">2,000 max</span>
-              </div>
-              <div className="bg-slate-900/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-[10px] font-mono text-slate-400">
-                Import Limit: <span className="text-purple-400 font-bold">100 cust / 500 ord</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 items-end gap-4 mt-6">
-            {/* Dropdown for Brand Type */}
-            <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-wider font-mono text-slate-500 block">
-                Brand Vertical
-              </label>
-              <select
-                value={importType}
-                onChange={(e) => setImportType(e.target.value as any)}
-                disabled={isImporting}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none focus:border-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed font-sans transition-all"
-              >
-                <option value="beauty-brand">💄 Beauty Brand (₹500 - ₹3000)</option>
-                <option value="fitness-brand">💪 Fitness Brand (₹800 - ₹2500)</option>
-              </select>
-            </div>
-
-            {/* Input for Customer Count */}
-            <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-wider font-mono text-slate-500 block">
-                Customer Count (1 - 100)
-              </label>
-              <input
-                type="number"
-                min={1}
-                max={100}
-                value={importCustomerCount}
-                onChange={(e) => {
-                  const val = parseInt(e.target.value, 10);
-                  setImportCustomerCount(isNaN(val) ? 0 : val);
-                }}
-                disabled={isImporting}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none focus:border-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed font-mono transition-all"
-              />
-            </div>
-
-            {/* Input for Orders Per Customer */}
-            <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-wider font-mono text-slate-500 block">
-                Orders / Customer (1 - 10)
-              </label>
-              <input
-                type="number"
-                min={1}
-                max={10}
-                value={importOrdersPerCustomer}
-                onChange={(e) => {
-                  const val = parseInt(e.target.value, 10);
-                  setImportOrdersPerCustomer(isNaN(val) ? 0 : val);
-                }}
-                disabled={isImporting}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none focus:border-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed font-mono transition-all"
-              />
-            </div>
-
-            {/* Import Button */}
-            <button
-              onClick={handleImport}
-              disabled={isImporting || importCustomerCount < 1 || importCustomerCount > 100 || importOrdersPerCustomer < 1 || importOrdersPerCustomer > 10 || (importCustomerCount * importOrdersPerCustomer > 500)}
-              className={cn(
-                "w-full py-2.5 rounded-xl font-semibold text-xs transition-all duration-200 flex items-center justify-center gap-2",
-                isImporting
-                  ? "bg-slate-900 border border-slate-800 text-slate-500 cursor-not-allowed"
-                  : "bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-950/50 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-purple-600"
-              )}
-            >
-              {isImporting ? (
-                <>
-                  <RefreshCw size={13} className="animate-spin text-purple-400" />
-                  <span>Ingesting Data...</span>
-                </>
-              ) : (
-                <>
-                  <span>📥 Ingest Brand Data</span>
-                </>
-              )}
-            </button>
-          </div>
-          {importCustomerCount * importOrdersPerCustomer > 500 && (
-            <p className="text-[10px] text-rose-400 mt-2 font-mono">
-              Limit Exceeded: Max 500 total orders per import (current: {importCustomerCount * importOrdersPerCustomer}).
-            </p>
-          )}
-        </div>
-      </section>
-      )}
-
       <MegaFooter />
-      <AttributionBar />
 
       {/* ===== GUIDED DEMO SYSTEM ===== */}
       <GuidedDemoSystem
@@ -2905,7 +2470,7 @@ export default function HomePage() {
       {/* Toast Notification Container in top right */}
       {toast && (
         <div className={cn(
-          "fixed top-6 right-6 z-[100] flex items-center gap-3 p-4 rounded-xl border backdrop-blur-md shadow-2xl transition-all duration-300 animate-fade-in max-w-sm",
+          "fixed top-6 right-6 z-[100] flex items-center gap-3 p-4 rounded-xl border shadow-2xl transition-all duration-300 animate-fade-in max-w-sm",
           toast.type === "success"
             ? "bg-emerald-950/80 border-emerald-500/30 text-emerald-100"
             : "bg-rose-950/80 border-rose-500/30 text-rose-100"

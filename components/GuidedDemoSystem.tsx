@@ -11,16 +11,16 @@ interface TourStep {
 }
 
 const GUIDED_TOUR_STEPS: TourStep[] = [
-  { id: 'welcome', title: 'Welcome to AIRA', description: 'Let us show you how AIRA turns natural-language marketing goals into audience segments, channel strategies, and live telemetry log streams.', target: null, position: 'center', highlightPadding: 0 },
-  { id: 'platform-takeover', title: 'AI-Native Landing Takeover', description: 'AIRA acts as an autonomous reach agent, designed to map business objectives directly onto complex marketing campaigns.', target: '[data-tour="platform-takeover"]', position: 'bottom', highlightPadding: 8 },
-  { id: 'onboarding-portal', title: 'Data Ingestion Portal', description: 'Generate a realistic brand dataset in one click, or paste your own raw customer JSON directly. AIRA ingests both instantly and seeds the live CRM store.', target: '[data-tour="onboarding-portal"]', position: 'top', highlightPadding: 12 },
-  { id: 'customer-spotlight', title: 'Top Customer Spotlight', description: 'Once data is loaded, AIRA surfaces your highest-value customers ranked by a dynamic weighted RFM score — combining lifetime spend, order frequency, and recency signals.', target: '[data-tour="customer-spotlight"]', position: 'top', highlightPadding: 12 },
-  { id: 'pipeline-diagram', title: 'Segment Routing Pipeline', description: 'A live contextual routing diagram that reacts to your campaign goal — showing user node, behavior timeline, AIRA decision core, and gateway relay statuses in real time.', target: '[data-tour="pipeline-diagram"]', position: 'top', highlightPadding: 12 },
-  { id: 'goal-input', title: 'Campaign Goal Input', description: 'Type any marketing objective in plain English. AIRA parses intent, builds an audience segment with RFM filters, drafts 3 channel-specific message variants, and picks the best channel — all in one shot.', target: '[data-tour="goal-input"]', position: 'top', highlightPadding: 16 },
-  { id: 'control-toolbar', title: 'Right-Rail Control Center', description: 'Open the Build War Logs sidebar to see every bug and battle from the 72-hour build, or launch the Engine Console to inspect live campaign snapshots.', target: '[data-tour="control-toolbar"]', position: 'top', highlightPadding: 12 },
-  { id: 'observability-stack', title: 'Observability & Snapshot Engine', description: 'The Engine Console stores every launched campaign as a time-travel snapshot. Restore any past campaign to replay its audience, variants, and analytics — built for post-campaign auditing.', target: '[data-tour="observability-stack"]', position: 'top', highlightPadding: 12 },
-  { id: 'showcase-sections', title: 'Achievements & Roadmap', description: 'Review platform milestones, honest known limitations, and the AI feature roadmap — what was shipped in 72 hours vs what comes next.', target: '[data-tour="showcase-sections"]', position: 'top', highlightPadding: 12 },
-  { id: 'final-cta', title: 'Start Orchestrating!', description: 'You are ready. Enter a custom campaign goal or pick a template — AIRA will segment, message, and dispatch in seconds.', target: null, position: 'center', highlightPadding: 0 }
+  { id: 'welcome', title: 'Welcome to AIRA', description: 'A quick walkthrough of how AIRA turns a plain-language goal into a targeted campaign.', target: null, position: 'center', highlightPadding: 0 },
+  { id: 'platform-takeover', title: 'Overview', description: 'AIRA maps a business goal to an audience, a set of message variants and a delivery channel.', target: '[data-tour="platform-takeover"]', position: 'bottom', highlightPadding: 8 },
+  { id: 'onboarding-portal', title: 'Load customer data', description: 'Start with one of the demo datasets, or paste your own customers as JSON.', target: '[data-tour="onboarding-portal"]', position: 'top', highlightPadding: 12 },
+  { id: 'customer-spotlight', title: 'Top customers', description: 'Your highest-value customers, ranked by spend, order frequency and recency.', target: '[data-tour="customer-spotlight"]', position: 'top', highlightPadding: 12 },
+  { id: 'pipeline-diagram', title: 'Routing preview', description: 'Shows how a customer moves from their order history through AIRA\'s decision to a delivery channel.', target: '[data-tour="pipeline-diagram"]', position: 'top', highlightPadding: 12 },
+  { id: 'goal-input', title: 'Describe your goal', description: 'Type an objective in plain English. AIRA builds the audience, drafts three message variants and picks a channel.', target: '[data-tour="goal-input"]', position: 'top', highlightPadding: 16 },
+  { id: 'control-toolbar', title: 'Decision log and history', description: 'Review the reasoning behind each campaign, or reopen past campaigns from this session.', target: '[data-tour="control-toolbar"]', position: 'top', highlightPadding: 12 },
+  { id: 'observability-stack', title: 'Campaign snapshots', description: 'Every launched campaign is saved so you can restore its audience, messages and results later.', target: '[data-tour="observability-stack"]', position: 'top', highlightPadding: 12 },
+  { id: 'showcase-sections', title: 'Roadmap and limitations', description: 'What is planned next, and what AIRA does not do yet.', target: '[data-tour="showcase-sections"]', position: 'top', highlightPadding: 12 },
+  { id: 'final-cta', title: 'You\'re ready', description: 'Pick a demo dataset, enter a goal, and review the campaign before launching it.', target: null, position: 'center', highlightPadding: 0 }
 ];
 
 interface HighlightPosition {
@@ -68,7 +68,7 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
 
   // Centralized analytics logger
   const trackDemoEvent = (eventName: string, data: any) => {
-    const logStyle = "color: white; background: linear-gradient(135deg, #ef4444, #ec4899); font-weight: bold; padding: 2px 8px; border-radius: 4px;";
+    const logStyle = "color: white; background: linear-gradient(135deg, #ef4444, #6366f1); font-weight: bold; padding: 2px 8px; border-radius: 4px;";
     console.log(`%c[AIRA Analytics] ${eventName}`, logStyle, data);
 
     if (typeof window !== 'undefined') {
@@ -263,13 +263,13 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
 
   return (
     <>
-      {/* Start button - position where you want it */}
+      {/* Start tour */}
       {!isActive && (
         <button
           onClick={() => setIsActive(true)}
-          className="fixed bottom-6 right-6 z-50 px-4 py-2.5 bg-gradient-to-r from-[#ef4444] to-[#ec4899] text-white rounded-full font-bold text-xs hover:shadow-lg hover:shadow-pink-500/50 transition-all hover:scale-105 flex items-center gap-2 uppercase tracking-wider border border-white/10"
+          className="fixed bottom-6 right-6 z-50 h-9 px-3.5 rounded-lg border border-white/10 bg-slate-900 hover:bg-slate-800 text-sm text-slate-200 transition-colors flex items-center gap-2"
         >
-          <Play size={12} fill="currentColor" /> Start Tour
+          <Play size={12} /> Take the tour
         </button>
       )}
 
@@ -280,14 +280,14 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
 
           {/* Dark blurred overlay shown ONLY when there is no target highlighted (center steps, e.g. welcome) */}
           {!highlightPos && (
-            <div className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-md transition-opacity duration-300" />
+            <div className="fixed inset-0 z-[100] bg-slate-950/75 transition-opacity duration-300" />
           )}
 
           {/* Spotlight/Highlight Box */}
           {highlightPos && (
             <div
               ref={highlightRef}
-              className="absolute z-[100] border-2 border-[#ec4899] rounded-2xl pointer-events-none transition-all duration-300"
+              className="absolute z-[100] border-2 border-[#6366f1] rounded-2xl pointer-events-none transition-all duration-300"
               style={{
                 top: `${highlightPos.top}px`,
                 left: `${highlightPos.left}px`,
@@ -299,8 +299,8 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
             >
               <style>{`
                 @keyframes pulse-border {
-                  0%, 100% { box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.7), 0 0 0 2px rgba(236, 72, 153, 0.8); }
-                  50% { box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.7), 0 0 0 2px rgba(236, 72, 153, 0.3); }
+                  0%, 100% { box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.7), 0 0 0 2px rgba(99, 102, 241, 0.8); }
+                  50% { box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.7), 0 0 0 2px rgba(99, 102, 241, 0.3); }
                 }
                 @keyframes slide-up {
                   from { opacity: 0; transform: translateY(10px); }
@@ -321,12 +321,12 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
             }
           >
             {/* Tooltip Card Content */}
-            <div className="bg-slate-950/95 border border-purple-500/20 rounded-2xl p-6 shadow-2xl backdrop-blur-md animate-slide-up">
+            <div className="bg-slate-950/95 border border-indigo-500/20 rounded-2xl p-6 shadow-2xl animate-slide-up">
               {/* Progress Bar */}
               <div className="flex items-center gap-2 mb-4">
                 <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#ef4444] via-[#ec4899] to-indigo-500 rounded-full transition-all duration-500 ease-out"
+                    className="h-full bg-gradient-to-r from-indigo-600 via-[#6366f1] to-indigo-500 rounded-full transition-all duration-500 ease-out"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
@@ -359,7 +359,7 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
                   <button
                     onClick={handleNextStep}
                     disabled={isScrolling}
-                    className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-[#ec4899] text-white disabled:opacity-50 transition-all font-bold hover:brightness-115"
+                    className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-600 text-white disabled:opacity-50 transition-all font-bold hover:brightness-115"
                   >
                     Next →
                   </button>
@@ -376,7 +376,7 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
               {/* Skip Option */}
               <button
                 onClick={handleSkipTour}
-                className="w-full py-1 text-[10px] text-slate-600 hover:text-slate-400 transition-colors font-medium font-mono uppercase tracking-wider"
+                className="w-full py-1 text-[11px] text-slate-600 hover:text-slate-400 transition-colors font-medium uppercase tracking-wide"
               >
                 Skip tour
               </button>
