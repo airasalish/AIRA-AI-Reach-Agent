@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { DemoNote } from "@/components/DemoNote";
 import { 
   Upload, 
   FileText, 
@@ -441,7 +442,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
       return mapping[cleaned] || p || "Regular Customer";
     };
 
-    // 1. Business Summary Calculations
+    // 1. Business summary Calculations
     const totalSpendSum = importedCustomers.reduce((acc, c) => acc + (c.totalSpend || 0), 0);
     const totalOrdersSum = importedCustomers.reduce((acc, c) => acc + (c.orderCount || 0), 0);
     const avgSpend = totalSpendSum / customersCount;
@@ -463,7 +464,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
       }
     });
 
-    // 2. Customer Intelligence Calculations
+    // 2. Customer insights Calculations
     const personaSpends: Record<string, number> = {};
     const personaCounts: Record<string, number> = {
       "Fitness Freak": 0,
@@ -601,17 +602,18 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
     return (
       <div id="intelligence-report" className="mt-8 space-y-6 animate-fade-in border-t border-slate-900 pt-8">
         
-        {/* Business Summary Banner */}
+        {/* Business summary Banner */}
         <div className="bg-gradient-to-r from-indigo-900/30 via-indigo-950/40 to-slate-950/60 border border-indigo-500/30 rounded-xl p-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400">
-              <Sparkles size={18} className="animate-pulse" />
+              <Sparkles size={18} />
             </div>
             <div>
-              <p className="text-xs text-indigo-300 uppercase tracking-wide font-medium">AIRA INTELLIGENCE DISCOVERY</p>
+              <p className="text-xs text-indigo-300 font-medium">Dataset summary</p>
               <h3 className="text-sm md:text-base font-bold text-white mt-1 leading-snug">
                 Potential revenue opportunity of <span className="text-emerald-400 font-extrabold">{formatINR(totalPotentialRevenue)}</span> identified across 3 high-priority customer segments.
               </h3>
+              <p className="text-xs text-slate-500 mt-1">Estimated as 15% of total customer spend. Figures on this page are heuristics for illustration, not forecasts.</p>
             </div>
           </div>
           <button
@@ -623,7 +625,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             }}
             className="hidden md:flex items-center gap-1.5 bg-rose-950/20 hover:bg-rose-900/30 border border-rose-500/20 text-[10px] text-rose-300 font-mono px-3.5 py-2 rounded-lg transition-all"
           >
-            <span>Reset CRM Engine</span>
+            <span>Clear data</span>
             <RefreshCw size={11} className="text-rose-400" />
           </button>
         </div>
@@ -631,27 +633,27 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
         {/* 2x2 Grid of Main Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           
-          {/* Card A: Business Summary Card */}
+          {/* Card A: Business summary Card */}
           <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 hover:border-indigo-500/20 transition-all">
             <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
               <ShoppingBag size={14} className="text-indigo-400" />
-              <h4 className="text-xs font-medium text-slate-300 uppercase">Business Summary</h4>
+              <h4 className="text-xs font-medium text-slate-300">Business summary</h4>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Customers Mapped</span>
+                <span className="text-[11px] text-slate-500 block">Customers</span>
                 <span className="text-xl font-bold text-white font-mono">{importedCustomers.length}</span>
               </div>
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Orders Ingested</span>
+                <span className="text-[11px] text-slate-500 block">Orders</span>
                 <span className="text-xl font-bold text-white font-mono">{totalOrdersSum}</span>
               </div>
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Calculated Revenue</span>
+                <span className="text-[11px] text-slate-500 block">Total revenue</span>
                 <span className="text-xl font-bold text-emerald-400 font-mono">{formatINR(totalSpendSum)}</span>
               </div>
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Top Categories</span>
+                <span className="text-[11px] text-slate-500 block">Top Categories</span>
                 <span className="text-xs font-medium text-slate-300 block truncate mt-1">{topCategories}</span>
               </div>
             </div>
@@ -660,28 +662,28 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             </div>
           </div>
 
-          {/* Card B: Customer Intelligence Card */}
+          {/* Card B: Customer insights Card */}
           <div className="border border-slate-900 bg-slate-950/40 rounded-xl p-5 hover:border-indigo-500/20 transition-all">
             <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
               <Users size={14} className="text-indigo-400" />
-              <h4 className="text-xs font-medium text-slate-300 uppercase">Customer Intelligence</h4>
+              <h4 className="text-xs font-medium text-slate-300">Customer insights</h4>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Top Persona</span>
-                <span className="text-xs font-bold text-white mt-1 block truncate uppercase tracking-tight">{topPersona}</span>
+                <span className="text-[11px] text-slate-500 block">Top Persona</span>
+                <span className="text-xs font-bold text-white mt-1 block truncate tracking-tight">{topPersona}</span>
               </div>
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">High Value Cohort</span>
-                <span className="text-xs font-bold text-indigo-300 mt-1 block truncate uppercase tracking-tight">{highValueCohort}</span>
+                <span className="text-[11px] text-slate-500 block">High Value Cohort</span>
+                <span className="text-xs font-bold text-indigo-300 mt-1 block truncate tracking-tight">{highValueCohort}</span>
               </div>
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Dormant Churn Risk</span>
+                <span className="text-[11px] text-slate-500 block">Dormant Churn Risk</span>
                 <span className="text-xl font-bold text-rose-400 font-mono">{churnRiskCount} <span className="text-[10px] text-slate-500">accounts</span></span>
               </div>
               <div>
-                <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Responsive Channel</span>
-                <span className="text-xs font-bold text-emerald-400 mt-1 block truncate uppercase tracking-tight">{responsiveChannel}</span>
+                <span className="text-[11px] text-slate-500 block">Responsive Channel</span>
+                <span className="text-xs font-bold text-emerald-400 mt-1 block truncate tracking-tight">{responsiveChannel}</span>
               </div>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-mono leading-relaxed">
@@ -699,7 +701,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             <div>
               <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
                 <Layers size={14} className="text-indigo-400" />
-                <h4 className="text-xs font-medium text-slate-300 uppercase">Persona Distribution</h4>
+                <h4 className="text-xs font-medium text-slate-300">Personas</h4>
               </div>
               <div className="space-y-3">
                 {finalPersonaDistribution.map((item, idx) => (
@@ -719,7 +721,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
               </div>
             </div>
             <div className="text-[10px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900">
-              Matches customer RFM matrix profiles.
+              Personas are assigned from recency, frequency and spend.
             </div>
           </div>
 
@@ -728,49 +730,49 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             <div>
               <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
                 <Calendar size={14} className="text-indigo-400" />
-                <h4 className="text-xs font-medium text-slate-300 uppercase">Seasonal Context Telemetry</h4>
+                <h4 className="text-xs font-medium text-slate-300">Seasonal context</h4>
               </div>
 
               {currentActiveSeason ? (
                 <div className="space-y-4">
                   <div className="bg-indigo-950/20 border border-indigo-500/10 p-3 rounded-lg flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Active Season</span>
-                      <span className="text-xs font-bold text-white font-mono mt-0.5 block">🎆 {currentActiveSeason.name}</span>
+                      <span className="text-[11px] text-slate-500 block">Season</span>
+                      <span className="text-xs font-bold text-white font-mono mt-0.5 block">{currentActiveSeason.name}</span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[11px] uppercase tracking-wide text-slate-500 block">Multiplier</span>
+                      <span className="text-[11px] text-slate-500 block">Multiplier</span>
                       <span className="text-sm font-bold text-emerald-400 font-mono mt-0.5 block">{currentActiveSeason.multiplier}x</span>
                     </div>
                   </div>
 
                   <div className="space-y-3 font-mono text-[10px]">
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[10px]">Target Cohort:</span>
+                      <span className="text-slate-500 text-[10px]">Target audience</span>
                       <span className="text-slate-200 font-bold text-right truncate max-w-[140px]">{currentActiveSeason.recommendedAudience}</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[10px]">Expected Lift:</span>
+                      <span className="text-slate-500 text-[10px]">Expected lift</span>
                       <span className="text-emerald-400 font-bold">{currentActiveSeason.expectedLift}</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[10px]">Best Channel:</span>
+                      <span className="text-slate-500 text-[10px]">Best channel</span>
                       <span className="text-indigo-300 font-bold">{currentActiveSeason.recommendedChannel}</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-900">
-                      <span className="text-slate-500 uppercase text-[10px]">Event Potential:</span>
+                      <span className="text-slate-500 text-[10px]">Revenue potential</span>
                       <span className="text-emerald-400 font-bold">{currentActiveSeason.potentialRevenue}</span>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="text-slate-600 font-mono text-xs italic py-6">Calibrating season...</div>
+                <div className="text-slate-600 font-mono text-xs italic py-6">No seasonal event matches this period.</div>
               )}
             </div>
 
             <div className="text-[10px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900 flex justify-between">
-              <span>Anchor Date: <span className="text-slate-300">{finalDateStr}</span></span>
-              <span className="text-indigo-500 font-bold">Multiplier Active</span>
+              <span>Based on latest order date: <span className="text-slate-300">{finalDateStr}</span></span>
+              
             </div>
           </div>
 
@@ -779,7 +781,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             <div>
               <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-900">
                 <Activity size={14} className="text-indigo-400" />
-                <h4 className="text-xs font-medium text-slate-300 uppercase">Opportunities Discovered</h4>
+                <h4 className="text-xs font-medium text-slate-300">Opportunities</h4>
               </div>
 
               <div className="space-y-3">
@@ -820,8 +822,8 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             </div>
 
             <div className="text-[10px] text-slate-500 font-mono mt-4 pt-3 border-t border-slate-900 flex justify-between">
-              <span>Proactive Recovery List</span>
-              <span className="text-indigo-400">Top 3 Sorted</span>
+              <span>Ranked by potential revenue</span>
+              
             </div>
           </div>
 
@@ -899,60 +901,23 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
       {/* Tab Contents */}
       <div className="space-y-4">
         
-        {/* Tab 1: Upload File */}
+        {/* Tab 1: Upload File (not available in this demo) */}
         {activeTab === "upload" && (
-          <div className="space-y-4">
-            <div
-              className="border-2 border-dashed rounded-xl p-8 text-center border-slate-900 bg-slate-950/10 opacity-50 cursor-not-allowed select-none"
-            >
-              <div className="flex flex-col items-center justify-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
-                  <Upload size={18} />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-sans font-medium">
-                    Drag and drop your file here, or <span className="text-slate-500 cursor-not-allowed">browse files</span>
-                  </p>
-                  <p className="text-[10px] text-slate-600 font-mono mt-1">
-                    (Upload disabled. We apologize, file upload is coming soon!)
-                  </p>
-                </div>
-              </div>
+          <div className="space-y-3">
+            <div className="rounded-xl border border-dashed border-white/10 p-8 text-center">
+              <Upload size={18} className="mx-auto text-slate-500" />
+              <p className="mt-3 text-sm text-slate-300">File upload isn&apos;t available in this demo</p>
+              <p className="mt-1 text-sm text-slate-500">Use Paste data or one of the sample datasets instead.</p>
             </div>
-
-            <div className="flex flex-col gap-4 p-5 border border-slate-800 bg-slate-950/40 rounded-xl w-full">
-              <div className="p-3.5 bg-indigo-950/20 border border-indigo-500/20 rounded-xl flex items-start gap-2.5">
-                <Info size={16} className="text-indigo-400 mt-0.5 flex-shrink-0" />
-                <div className="text-xs font-mono text-slate-300">
-                  <span className="font-bold text-white block mb-1">Convert CSV/Excel to JSON:</span> We recommend using <a href="https://csvtojson.com" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline font-bold">csvtojson.com</a>. Since our high-intelligence onboarding tunnel expects structured JSON profiles, you can use this free online tool to convert your existing spreadsheets instantly before pasting or uploading.
-                </div>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-3 border-t border-slate-900">
-                <div className="text-[10.5px] text-slate-500 font-mono flex items-center gap-1.5">
-                  <AlertCircle size={11} className="text-amber-500" />
-                  <span>Screenshot OCR not yet implemented. Coming soon.</span>
-                </div>
-
-                <div className="flex gap-3">
-                  <select
-                    value={selectedBrand}
-                    onChange={(e) => setSelectedBrand(e.target.value as any)}
-                    className="bg-slate-950 border border-slate-800/80 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:border-indigo-500/50 font-sans"
-                  >
-                    <option value="beauty-brand">Beauty Mapped</option>
-                    <option value="fitness-brand">Fitness Mapped</option>
-                  </select>
-                  <button
-                    disabled={true}
-                    className="bg-slate-800 text-slate-500 border border-slate-800/80 font-semibold text-xs px-5 py-2.5 rounded-lg cursor-not-allowed flex items-center justify-center gap-1.5 font-sans"
-                  >
-                    <Lock size={12} className="text-slate-500" />
-                    <span>Upload Locked</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+            <DemoNote title="Why upload is turned off">
+              Customer exports differ a lot between tools (CSV column names, Excel sheets, date formats). Mapping them
+              reliably needs a column-matching step, which was out of scope for this build. The Paste data tab accepts
+              JSON. To convert a spreadsheet, use a converter such as{" "}
+              <a href="https://csvtojson.com" target="_blank" rel="noopener noreferrer" className="text-slate-200 underline underline-offset-2">
+                csvtojson.com
+              </a>
+              .
+            </DemoNote>
           </div>
         )}
 
@@ -963,7 +928,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
             {/* Left Column: Demo datasets */}
             <div className="space-y-3">
               <div className="p-4 rounded-xl border border-indigo-500/20 bg-indigo-950/10 shadow-lg mb-2 text-left">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-indigo-400 uppercase tracking-wide mb-1.5">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-indigo-400 mb-1.5">
                   <Sparkles size={13} className="animate-pulse" />
                   <span>Quick Start</span>
                 </div>
@@ -995,7 +960,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                         <span className="text-[11px] font-bold text-white font-mono group-hover:text-indigo-400 transition-colors">
                           {ds.dataset}
                         </span>
-                        <span className={cn("text-[11px] px-2 py-0.5 rounded border uppercase tracking-wide font-medium flex items-center gap-1.5", textAccent, isChai ? "border-amber-950 bg-amber-950/30" : isPet ? "border-cyan-950 bg-cyan-950/30" : "border-emerald-950 bg-emerald-950/30")}>
+                        <span className={cn("text-[11px] px-2 py-0.5 rounded border font-medium flex items-center gap-1.5", textAccent, isChai ? "border-amber-950 bg-amber-950/30" : isPet ? "border-cyan-950 bg-cyan-950/30" : "border-emerald-950 bg-emerald-950/30")}>
                           <Icon size={10} />
                           <span>{isChai ? "Coffee" : isPet ? "Pets" : "Gym"}</span>
                         </span>
@@ -1040,7 +1005,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
               {/* Example format + action row */}
               <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 overflow-hidden">
                 <div className="px-3 py-2 border-b border-slate-800/60 flex items-center justify-between">
-                  <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Expected format</span>
+                  <span className="text-[11px] font-medium text-slate-500">Expected format</span>
                   <span className="text-[10px] font-mono text-slate-600">name · email · totalSpend · orderCount</span>
                 </div>
                 <pre className="px-3 py-2.5 text-[10px] font-mono text-slate-400 overflow-x-auto select-text leading-relaxed">
@@ -1054,7 +1019,7 @@ export default function BusinessOnboardingPortal({ importResult: importResultPro
                   <button
                     onClick={handleSimulatedIngest}
                     disabled={isImporting || !pastedText.trim()}
-                    className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs px-5 py-2 rounded-lg transition-all flex items-center gap-2 uppercase tracking-wide flex-shrink-0"
+                    className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs px-5 py-2 rounded-lg transition-all flex items-center gap-2 flex-shrink-0"
                   >
                     {isImporting ? <RefreshCw className="animate-spin w-3 h-3" /> : null}
                     <span>Ingest Data</span>

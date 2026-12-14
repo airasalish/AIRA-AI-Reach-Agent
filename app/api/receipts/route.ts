@@ -9,7 +9,9 @@ import {
 import type { CommunicationStatus } from "@/lib/types";
 
 interface ReceiptPayload {
-  commId: string;
+  /** Communication id. The channel service sends it as `communicationId`. */
+  commId?: string;
+  communicationId?: string;
   campaignId: string;
   status: CommunicationStatus;
   timestamp?: string;
@@ -33,7 +35,8 @@ export async function POST(req: Request) {
     }
 
     const body = (await req.json()) as ReceiptPayload;
-    const { commId, campaignId, status, timestamp, failureReason } = body;
+    const { campaignId, status, timestamp, failureReason } = body;
+    const commId = body.commId ?? body.communicationId;
 
     if (!commId || !campaignId || !status) {
       return NextResponse.json({ error: "commId, campaignId, and status are required" }, { status: 400 });

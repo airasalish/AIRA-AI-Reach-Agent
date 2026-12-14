@@ -138,6 +138,8 @@ export interface AgentStep {
 }
 
 export interface AgentReasoning {
+  /** "llm" when Groq produced the copy and reasoning, "rules" when the deterministic fallback did. */
+  generatedBy?: "llm" | "rules";
   goalSummary: string;
   customerInsight: string;
   segmentRationale: string;

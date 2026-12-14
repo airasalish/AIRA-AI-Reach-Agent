@@ -40,7 +40,7 @@ export default function CallbackTerminal({ isCampaignActive, matchedCustomerIds 
       id: `sys-${Date.now()}`,
       timestamp: new Date().toLocaleTimeString(),
       type: "delivery",
-      message: `System: Telemetry pipeline initialized. Dispatching campaign to ${matchedCustomerIds.length} customer records...`
+      message: `Sending to ${matchedCustomerIds.length} customers`
     };
     setLogs([initEvent]);
 
@@ -96,51 +96,44 @@ export default function CallbackTerminal({ isCampaignActive, matchedCustomerIds 
   const handleClear = () => setLogs([]);
 
   return (
-    <div className="w-full rounded-xl border border-slate-800 bg-slate-950 font-mono text-xs text-slate-300 shadow-2xl overflow-hidden">
-      <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/80 px-4 py-2.5 select-none">
-        <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-red-500/80" />
-          <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-          <div className="h-3 w-3 rounded-full bg-green-500/80" />
-          <span className="ml-2 text-slate-400 text-[11px]">delivery-callbacks.log</span>
+    <div className="w-full rounded-xl border border-white/10 bg-[#0d0f16] text-sm text-slate-300 overflow-hidden">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+        <div className="flex items-center gap-2 text-slate-300">
+          <span className="font-medium">Delivery events</span>
+          <span className="text-xs text-slate-500">Simulated in the browser</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 text-xs">
           {logs.length > 0 && (
-            <button onClick={handleClear} className="text-[10px] text-slate-500 hover:text-rose-400 transition-colors">
+            <button onClick={handleClear} className="text-slate-500 hover:text-slate-200 transition-colors">
               Clear
             </button>
           )}
-          <div className="flex items-center gap-1.5 rounded bg-slate-950 px-2 py-0.5 text-[10px] text-slate-500 border border-slate-800/60">
-            <span>STATUS:</span>
-            {isCampaignActive ? (
-              <span className="text-amber-400 animate-pulse font-bold">STREAMING</span>
-            ) : (
-              <span className="text-slate-500">IDLE</span>
-            )}
-          </div>
+          <span className={isCampaignActive ? "text-emerald-400" : "text-slate-500"}>
+            {isCampaignActive ? "Running" : "Idle"}
+          </span>
         </div>
       </div>
 
       <div
         ref={terminalScrollContainerRef}
-        className="h-64 overflow-y-auto p-4 space-y-2.5 bg-slate-950 text-slate-300"
+        className="h-64 overflow-y-auto px-4 py-3 space-y-1.5 font-mono text-xs text-slate-300"
       >
         {logs.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-slate-600 italic select-none text-center">
+          <div className="flex h-full items-center justify-center text-slate-500 text-sm font-sans select-none text-center">
             Launch a campaign to see delivery events here.
           </div>
         ) : (
           logs.map((log) => (
-            <div key={log.id} className="flex items-start gap-3 border-l-2 pl-2 border-slate-800 hover:bg-slate-900/40 py-0.5 transition-colors">
-              <span className="text-slate-600 select-none">[{log.timestamp}]</span>
-              <span className={`font-semibold shrink-0 select-none ${
+            <div key={log.id} className="flex items-start gap-3 py-0.5">
+              <span className="text-slate-600 select-none tabular-nums">{log.timestamp}</span>
+              <span className={`w-16 shrink-0 select-none ${
                 log.type === "click" ? "text-emerald-400" :
                 log.type === "open" ? "text-sky-400" :
                 log.type === "failure" ? "text-rose-400" : "text-amber-400"
               }`}>
-                {log.type.toUpperCase()}
+                {log.type === "failure" ? "failed" : log.type === "delivery" ? "delivered" : log.type === "open" ? "opened" : "clicked"}
               </span>
-              <span className={log.type === "click" ? "text-emerald-200 font-medium" : "text-slate-300"}>
+              <span className={log.type === "click" ? "text-slate-200" : "text-slate-400"}>
                 {log.message}
               </span>
             </div>

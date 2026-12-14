@@ -742,7 +742,8 @@ export async function runAgent(
     }
   }
 
-  // Safety net: If Groq isn't configured, or throws an unexpected exception, use ALL your original data points instantly!
+  // Fallback: if Groq isn't configured or the call fails, use the deterministic rules.
+  const generatedBy: "llm" | "rules" = variants.length > 0 && reasoningBase ? "llm" : "rules";
   if (variants.length === 0 || !reasoningBase) {
     variants = draftVariants(parsed, chosenChannel, campaignId, effectiveCustomers);
     const deterministicReasoning = buildReasoningText(parsed, effectiveCustomers, chosenChannel, variants[0]);
@@ -772,6 +773,7 @@ export async function runAgent(
     chosenVariantId: bestVariant.id,
     chosenChannel,
     agentReasoning: {
+      generatedBy,
       goalSummary: reasoningBase.goalSummary,
       customerInsight: reasoningBase.customerInsight,
       segmentRationale: reasoningBase.segmentRationale,

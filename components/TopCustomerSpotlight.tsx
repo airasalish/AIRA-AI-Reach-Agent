@@ -137,40 +137,22 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
 
   const churnRisk = getChurnRisk(currentCustomer.diffDays);
 
-  // Witty observations selector
-  const getWittyObservation = (c: any) => {
-    if (c.wittyObservation) {
-      return c.wittyObservation;
-    }
+  // One-line, factual summary of the customer's buying pattern
+  const describeCustomer = (c: any) => {
     const name = c.name || "This customer";
-    const rawP = c.persona || (c.tags && c.tags[0]) || "Regular Customer";
+    const rawP = c.persona || (c.tags && c.tags[0]) || "";
     const persona = rawP.toLowerCase().replace(/_/g, "-");
-
-    if (persona.includes("fitness-freak") || persona.includes("fitness")) {
-      return `${name}'s commitment to fitness is high. The cart remains suspiciously full.`;
-    }
-    if (persona.includes("luxury-buyer") || persona.includes("luxury")) {
-      return `${name}'s quality standards appear refreshingly high. The wallet agrees.`;
-    }
-    if (persona.includes("discount-hunter") || persona.includes("discount")) {
-      return `${name} opens promotional emails before the team finishes writing them.`;
-    }
-    if (persona.includes("loyal-customer") || persona.includes("loyal")) {
-      return `${name} has been with us longer than some team members.`;
-    }
-    if (persona.includes("impulse-shopper") || persona.includes("impulse")) {
-      return `${name}'s 'buy now' button does not stand a chance.`;
-    }
-    if (persona.includes("tech-enthusiast") || persona.includes("tech")) {
-      return `${name} probably wrote a script to automate checkout.`;
-    }
-    if (persona.includes("gift-shopper") || persona.includes("gift")) {
-      return `${name} buys for others. Occasionally keeps one for self.`;
-    }
-    if (persona.includes("inactive-customer") || persona.includes("inactive")) {
-      return `${name} is still thinking about that last purchase.`;
-    }
-    return `${name} has been actively scanning catalog matches this quarter.`;
+    const pattern =
+      persona.includes("fitness") ? "buys fitness products and supplements regularly" :
+      persona.includes("luxury") ? "favours premium products at higher price points" :
+      persona.includes("discount") ? "responds mainly to discounts and promotions" :
+      persona.includes("loyal") ? "is a long-standing repeat customer" :
+      persona.includes("impulse") ? "makes frequent, unplanned purchases" :
+      persona.includes("tech") ? "buys mainly tech products and orders often" :
+      persona.includes("gift") ? "mostly buys gifts for other people" :
+      persona.includes("inactive") ? "has not ordered recently" :
+      "orders across several categories";
+    return `${name} ${pattern}.`;
   };
 
   const getChannelIcon = (ch: string) => {
@@ -194,7 +176,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
             <Award size={15} className="text-indigo-400" />
           </div>
           <div>
-            <h3 className="text-xs font-medium text-white uppercase tracking-wide">Top Customer Spotlight</h3>
+            <h3 className="text-xs font-medium text-white">Top customers</h3>
             <p className="text-[10px] text-slate-500 font-mono mt-0.5">Your highest-value customers, ranked by recency, purchase frequency, and total spend (RFM)</p>
           </div>
         </div>
@@ -215,7 +197,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
             
             <div className="flex justify-between items-start relative z-10">
               <div className="space-y-0.5 text-left">
-                <span className="text-[11px] text-indigo-400 tracking-wide uppercase font-medium">AIRA VIP DOSSIER</span>
+                <span className="text-[11px] text-indigo-400 font-medium">Customer profile</span>
                 <h4 className="text-lg font-black text-white tracking-wide font-sans truncate max-w-[200px]">{currentCustomer.name}</h4>
                 <span className="text-[10px] font-mono text-slate-400 truncate max-w-[220px] block">{currentCustomer.email}</span>
               </div>
@@ -257,10 +239,10 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
             <div className="flex-1 space-y-1 text-left">
               <div className="flex items-center gap-1.5">
                 <span className={`w-1.5 h-1.5 rounded-full ${churnRisk.label === "Low" ? "bg-emerald-500" : churnRisk.label === "Medium" ? "bg-amber-500" : "bg-rose-500"}`} />
-                <span className="text-[11px] text-slate-400 uppercase tracking-wide">{churnRisk.label} Churn Risk Profile</span>
+                <span className="text-[11px] text-slate-400">{churnRisk.label} churn risk</span>
               </div>
-              <p className="text-xs text-indigo-200/90 font-sans italic pl-1 leading-relaxed">
-                "{getWittyObservation(currentCustomer)}"
+              <p className="text-sm text-slate-300 pl-1 leading-relaxed">
+                {describeCustomer(currentCustomer)}
               </p>
             </div>
             
@@ -271,7 +253,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 text-slate-400 hover:text-indigo-300 transition-all cursor-pointer flex-shrink-0"
             >
               <RefreshCw size={11} className="hover:rotate-180 transition-transform duration-500" />
-              <span className="text-[11px] font-semibold uppercase tracking-wide">Next Customer</span>
+              <span className="text-[11px] font-semibold">Next customer</span>
             </button>
           </div>
 
@@ -283,7 +265,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
           {/* Attribute 1: LTV */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
             <div className="flex justify-between items-start">
-              <span className="text-[11px] uppercase tracking-wide text-slate-500">Lifetime Value</span>
+              <span className="text-[11px] text-slate-500">Lifetime Value</span>
               <TrendingUp size={12} className="text-emerald-500/60" />
             </div>
             <div className="mt-4">
@@ -297,7 +279,7 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
           {/* Attribute 2: Orders count */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
             <div className="flex justify-between items-start">
-              <span className="text-[11px] uppercase tracking-wide text-slate-500">Order Frequency</span>
+              <span className="text-[11px] text-slate-500">Order Frequency</span>
               <ShoppingBag size={12} className="text-indigo-400/60" />
             </div>
             <div className="mt-4">
@@ -310,23 +292,23 @@ export default function TopCustomerSpotlight({ importResult, onCustomerChange }:
 
           {/* Attribute 3: Favorite Category */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
-            <span className="text-[11px] uppercase tracking-wide text-slate-500 block mb-3">Favorite Category</span>
+            <span className="text-[11px] text-slate-500 block mb-3">Favorite Category</span>
             <div className="space-y-1">
-              <span className="text-[11px] font-medium text-slate-200 uppercase tracking-wide bg-indigo-950/40 border border-indigo-900/30 px-2.5 py-1 rounded-md inline-block">
+              <span className="text-[11px] font-medium text-slate-200 bg-indigo-950/40 border border-indigo-900/30 px-2.5 py-1 rounded-md inline-block">
                 {currentCustomer.favoriteCategory || (currentCustomer.tags && currentCustomer.tags[1]) || "General"}
               </span>
-              <span className="text-[10px] text-slate-500 font-mono block mt-1">Main transaction anchor</span>
+              <span className="text-[10px] text-slate-500 font-mono block mt-1">Most-purchased category</span>
             </div>
           </div>
 
           {/* Attribute 4: Preferred Channel */}
           <div className="border border-slate-900/60 bg-slate-950/20 rounded-xl p-4 flex flex-col justify-between hover:border-slate-800/80 hover:bg-slate-950/45 transition-all group text-left">
-            <span className="text-[11px] uppercase tracking-wide text-slate-500 block mb-3">Preferred Channel</span>
+            <span className="text-[11px] text-slate-500 block mb-3">Preferred Channel</span>
             <div className="flex items-center gap-1.5 mt-2">
               <div className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center">
                 {getChannelIcon(currentCustomer.preferredChannel)}
               </div>
-              <span className="text-xs font-medium text-slate-300 uppercase tracking-wide">
+              <span className="text-xs font-medium text-slate-300">
                 {currentCustomer.preferredChannel || "Email"}
               </span>
             </div>

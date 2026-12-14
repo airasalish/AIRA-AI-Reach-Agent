@@ -87,7 +87,7 @@ export function AchievementsSection() {
     <section className="w-full py-12 md:py-16 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-8">
-          <p className="text-xs text-indigo-400 uppercase tracking-wide mb-2">
+          <p className="text-xs text-indigo-400 mb-2">
             Biggest Wins
           </p>
           <h2 className="text-2xl md:text-3xl font-bold text-white">
@@ -153,7 +153,7 @@ export function AchievementsSection() {
                 )}
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <span className="text-[11px] uppercase px-2 py-0.5 rounded-full border border-slate-800 text-slate-500 bg-slate-950/40">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full border border-slate-800 text-slate-500 bg-slate-950/40">
                     {win.tag}
                   </span>
                   <Icon size={12} className={statusColor} />
@@ -196,7 +196,7 @@ export function AboutBuilderSection() {
                 <Cpu className="w-10 h-10 text-white animate-pulse" />
               </div>
               <div className="flex flex-col gap-2 items-center md:items-start">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-950 bg-emerald-950/20 text-emerald-400 text-xs uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-950 bg-emerald-950/20 text-emerald-400 text-xs">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   SYSTEM OPERATOR
                 </span>
@@ -238,25 +238,96 @@ export function AboutBuilderSection() {
   );
 }
 
+const DEMO_SCOPE: { feature: string; status: "Works" | "Simulated" | "Limited" | "Not included"; why: string }[] = [
+  {
+    feature: "Campaign planning",
+    status: "Works",
+    why: "Audience, message variants and channel are generated from your goal. Llama 3.3 (via Groq) writes them when an API key is configured; otherwise a rule-based planner does.",
+  },
+  {
+    feature: "Customer import",
+    status: "Works",
+    why: "Paste customers as JSON or load a sample dataset. Imported customers are added to a built-in sample set.",
+  },
+  {
+    feature: "File upload",
+    status: "Not included",
+    why: "Spreadsheet exports vary too much to import reliably without a column-mapping step, which was out of scope.",
+  },
+  {
+    feature: "Message delivery",
+    status: "Simulated",
+    why: "Real WhatsApp, email and SMS sending needs provider accounts, verified senders and paid API keys. A separate channel service mimics a provider by sending delivery webhooks back.",
+  },
+  {
+    feature: "Delivery analytics",
+    status: "Limited",
+    why: "Data is kept in server memory. On Vercel, requests can hit different server instances, so callbacks may not reach the campaign. It works when run locally with the channel service; a shared database would fix it on Vercel.",
+  },
+  {
+    feature: "Revenue and opportunity figures",
+    status: "Simulated",
+    why: "Calculated with simple heuristics from the loaded data (for example, 15% of total spend). They illustrate the idea and are not forecasts.",
+  },
+  {
+    feature: "Accounts and saved data",
+    status: "Not included",
+    why: "Single-user demo with no login. Data resets when the server restarts.",
+  },
+];
+
+const STATUS_STYLE: Record<string, string> = {
+  Works: "text-emerald-300 border-emerald-500/25",
+  Simulated: "text-amber-300 border-amber-500/25",
+  Limited: "text-amber-300 border-amber-500/25",
+  "Not included": "text-slate-400 border-white/10",
+};
+
+export function DemoScopeSection() {
+  return (
+    <section id="about-this-demo" className="scroll-mt-14 w-full py-12 md:py-16 border-t border-white/5">
+      <div className="max-w-5xl mx-auto px-6">
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">About this demo</h2>
+        <p className="mt-2 text-slate-400 max-w-2xl">
+          AIRA was built as an engineering take-home. The planning flow is real. A few parts are simulated or left
+          out, and the reasons are listed below.
+        </p>
+        <div className="mt-8 rounded-xl border border-white/10 divide-y divide-white/10 text-sm">
+          <div className="hidden md:grid grid-cols-[13rem_7.5rem_1fr] gap-4 px-4 py-3 bg-white/[0.03] text-xs font-medium text-slate-500">
+            <span>Feature</span>
+            <span>Status</span>
+            <span>Why</span>
+          </div>
+          {DEMO_SCOPE.map((row) => (
+            <div key={row.feature} className="grid grid-cols-1 md:grid-cols-[13rem_7.5rem_1fr] gap-x-4 gap-y-2 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 md:contents">
+                <span className="text-slate-200">{row.feature}</span>
+                <span>
+                  <span className={cn("inline-block whitespace-nowrap rounded-md border px-2 py-0.5 text-xs", STATUS_STYLE[row.status])}>
+                    {row.status}
+                  </span>
+                </span>
+              </div>
+              <p className="text-slate-400 leading-relaxed">{row.why}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function AIRoadmapSection() {
   return (
     <section className="w-full py-12 md:py-16 border-t border-white/5 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 relative">
+      <div className="max-w-5xl mx-auto px-6 relative">
         <div className="mb-8">
-          <p className="text-xs text-indigo-400 uppercase tracking-wide mb-2">
-            2026 Roadmap
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-white">
-            What&apos;s Next for AIRA
-          </h2>
-          <p className="text-slate-400 text-sm mt-2 max-w-2xl">
-            Prioritized AI advancements that will close current gaps and unlock
-            autonomous marketing for enterprise teams.
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">Roadmap</h2>
+          <p className="text-slate-400 mt-2 max-w-2xl">
+            Planned work, in rough order of priority.
           </p>
         </div>
 
-        {/* Timeline track connector line */}
-        <div className="absolute left-1/2 top-36 bottom-12 w-px bg-gradient-to-b from-indigo-500/30 via-indigo-500/15 to-transparent hidden lg:block -translate-x-1/2" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
           {AI_ROADMAP.map((item) => {
@@ -290,7 +361,7 @@ export function AIRoadmapSection() {
                   </h3>
                   <span
                     className={cn(
-                      "text-[11px] uppercase px-2 py-0.5 rounded border flex-shrink-0 flex items-center gap-1 font-medium",
+                      "text-[11px] px-2 py-0.5 rounded border flex-shrink-0 flex items-center gap-1 font-medium",
                       badgeStyle
                     )}
                   >
@@ -354,7 +425,7 @@ export function KnownLimitationsSection() {
           onClick={() => setOpen((v) => !v)}
           className="w-full flex items-center justify-between gap-4 px-4 py-3 rounded-xl border border-slate-800/60 bg-transparent hover:bg-slate-900/30 transition-colors text-left"
         >
-          <span className="text-xs text-slate-500 uppercase tracking-wide flex items-center gap-2">
+          <span className="text-xs text-slate-500 flex items-center gap-2">
             <span>Known Limitations</span>
             <span className="text-[10px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full text-slate-400">
               {LIMITATION_GROUPS.reduce((n, g) => n + g.items.length, 0)} items acknowledged
@@ -371,7 +442,7 @@ export function KnownLimitationsSection() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {LIMITATION_GROUPS.map((group) => (
                 <div key={group.title} className="space-y-3">
-                  <h4 className="text-[11px] font-medium text-indigo-400 uppercase tracking-wide border-b border-slate-900 pb-1.5">
+                  <h4 className="text-[11px] font-medium text-indigo-400 border-b border-slate-900 pb-1.5">
                     {group.title}
                   </h4>
                   <ul className="space-y-2">
@@ -430,7 +501,7 @@ export function MegaFooter() {
           >
             Documentation
           </a>
-          <span>Campaign delivery is simulated</span>
+          <a href="#about-this-demo" className="hover:text-slate-200 transition-colors">About this demo</a>
         </nav>
       </div>
     </footer>

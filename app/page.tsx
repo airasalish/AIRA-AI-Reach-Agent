@@ -23,6 +23,7 @@ import {
   AboutBuilderSection,
   AIRoadmapSection,
   KnownLimitationsSection,
+  DemoScopeSection,
   MegaFooter,
 } from "@/components/AiraShowcaseSections";
 import { SEED_SUGGESTIONS, type CampaignSuggestion } from "@/lib/campaign-suggestions";
@@ -57,6 +58,7 @@ import type {
   CampaignAnalytics,
 } from "@/lib/types";
 import CallbackTerminal from "@/components/CallbackTerminal";
+import { DemoNote } from "@/components/DemoNote";
 
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -154,12 +156,8 @@ interface PipelineData {
 
 function ThinkingDots() {
   return (
-    <span className="inline-flex items-center gap-1.5 ml-2 bg-indigo-500/10 rounded-full px-2 py-0.5 border border-indigo-500/20 text-[10px] font-mono text-indigo-400">
-      <span className="flex h-1 w-1 relative">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-        <span className="relative inline-flex rounded-full h-1 w-1 bg-indigo-500"></span>
-      </span>
-      <span>Reasoning</span>
+    <span className="ml-2 text-xs text-slate-500">
+      <span>Working</span>
     </span>
   );
 }
@@ -193,7 +191,7 @@ function StepIndicator({
         className={cn(
           "w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 transition-all duration-300 border",
           isDone && "bg-emerald-950/40 border-emerald-500/30 text-emerald-400",
-          isActive && "bg-indigo-950/80 border-indigo-400/50 text-indigo-300 animate-pulse",
+          isActive && "bg-indigo-950/80 border-indigo-400/50 text-indigo-300",
           isPending && "bg-slate-950/40 border-slate-900 text-slate-600"
         )}
       >
@@ -211,8 +209,8 @@ function StepIndicator({
         <div className="flex items-center gap-2">
           <span
             className={cn(
-              "text-xs font-semibold tracking-tight transition-colors font-mono",
-              isActive ? "text-indigo-400" : isDone ? "text-slate-300" : "text-slate-500"
+              "text-sm transition-colors",
+              isActive ? "text-white" : isDone ? "text-slate-300" : "text-slate-500"
             )}
           >
             {step.label}
@@ -220,7 +218,7 @@ function StepIndicator({
           {isActive && <ThinkingDots />}
         </div>
         {isActive && step.detail && (
-          <p className="text-[11px] text-slate-400 mt-1.5 font-sans leading-relaxed animate-fade-in">
+          <p className="text-sm text-slate-400 mt-1 leading-relaxed animate-fade-in">
             {step.detail}
           </p>
         )}
@@ -243,23 +241,20 @@ function MetricCard({
   delay?: number;
 }) {
   const colorMap = {
-    accent: "text-accent-bright",
-    success: "text-success",
-    warning: "text-warning",
+    accent: "text-white",
+    success: "text-white",
+    warning: "text-white",
   };
   return (
     <div
       className={cn(
-        "glass-panel glass-panel-hover rounded-xl p-5 animate-slide-up relative overflow-hidden group",
+        "glass-panel rounded-xl p-4 animate-slide-up",
         `delay-${delay}`
       )}
     >
-      <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-white/5 to-transparent rounded-bl-full pointer-events-none transition-transform duration-500" />
-      <p className="text-[11px] text-text-muted uppercase tracking-wide mb-2">
-        {label}
-      </p>
-      <p className={cn("text-3xl font-black tracking-tight", colorMap[color])}>{value}</p>
-      {sub && <p className="text-xs text-text-muted mt-2 font-mono">{sub}</p>}
+      <p className="text-xs font-medium text-slate-500 mb-2">{label}</p>
+      <p className={cn("text-2xl font-semibold tracking-tight tabular-nums", colorMap[color])}>{value}</p>
+      {sub && <p className="text-xs text-slate-500 mt-1">{sub}</p>}
     </div>
   );
 }
@@ -292,17 +287,12 @@ function VariantCard({
     <button
       onClick={onSelect}
       className={cn(
-        "w-full text-left rounded-2xl border transition-all duration-300 relative overflow-hidden group",
+        "w-full text-left rounded-xl border transition-colors relative overflow-hidden group",
         isChosen
-          ? "border-indigo-500/60 bg-gradient-to-b from-indigo-950/30 to-slate-950/60 shadow-xl ring-1 ring-indigo-500/30"
-          : "border-slate-800/70 bg-slate-950/50 hover:border-slate-700/70 hover:bg-slate-900/60 hover:shadow-xl hover:-translate-y-0.5"
+          ? "border-indigo-500/60 bg-indigo-500/[0.05] ring-1 ring-indigo-500/30"
+          : "border-white/10 bg-[#11131c] hover:border-white/20"
       )}
     >
-      {/* Tone accent bar at top */}
-      <div className={cn("h-0.5 w-full", isChosen ? "bg-gradient-to-r from-indigo-500 via-indigo-400 to-indigo-500" : `bg-gradient-to-r from-transparent via-[${tone.dot}]/40 to-transparent`)} />
-
-      {/* Shimmer on hover */}
-      <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none" />
 
       <div className="p-5">
         {/* Header row */}
@@ -316,52 +306,49 @@ function VariantCard({
               <div className="w-5 h-5 rounded-full border-2 border-slate-700 group-hover:border-indigo-500/60 flex-shrink-0 transition-colors" />
             )}
             <div>
-              <span className="text-sm font-bold text-white tracking-tight block">{variant.label}</span>
+              <span className="text-sm font-medium text-white block">{variant.label}</span>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <span className={cn("w-1.5 h-1.5 rounded-full flex-shrink-0", tone.dot)} />
-                <span className={cn("text-[11px] uppercase tracking-wide", tone.color)}>{variant.tone}</span>
+                                <span className="text-xs text-slate-400 capitalize">{variant.tone}</span>
               </div>
             </div>
           </div>
           <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
-            <span className={cn("text-[11px] px-2 py-0.5 rounded-full border uppercase tracking-wide flex items-center gap-1", CHANNEL_COLORS[variant.channel])}>
+            <span className="text-xs px-2 py-0.5 rounded-md border border-white/10 text-slate-300 capitalize flex items-center gap-1">
               <ChannelIcon size={9} />
               {variant.channel}
             </span>
-            <span className="text-[11px] text-emerald-400 font-mono font-bold tabular-nums">
-              {formatPct(variant.predictedCtr)} CTR
+            <span className="text-xs text-slate-400 tabular-nums" title="Predicted click-through rate, estimated by the model">
+              {formatPct(variant.predictedCtr)} predicted CTR
             </span>
           </div>
         </div>
 
         {/* Subject line */}
         {variant.subject && (
-          <div className={cn("text-[11px] font-mono px-3 py-2 rounded-lg mb-3 border flex gap-1.5 items-start", tone.bg, tone.border)}>
+          <div className="text-sm px-3 py-2 rounded-lg mb-3 border border-white/10 bg-white/[0.02] flex gap-1.5 items-start">
             <span className="text-slate-500 flex-shrink-0 mt-px">Subject:</span>
-            <span className={cn("font-semibold leading-snug", tone.color)}>{previewSubject}</span>
+            <span className="font-medium leading-snug text-slate-200">{previewSubject}</span>
           </div>
         )}
 
         {/* Body preview */}
-        <p className="text-xs text-slate-300 leading-relaxed line-clamp-4 font-sans">
+        <p className="text-sm text-slate-300 leading-relaxed line-clamp-4">
           {previewBody}
         </p>
 
         {/* Footer */}
-        <div className="mt-4 pt-3 border-t border-slate-800/50 flex items-center justify-between">
+        <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
           {isChosen ? (
-            <span className="text-[10px] text-indigo-400 font-mono font-bold flex items-center gap-1.5">
+            <span className="text-xs text-indigo-300 flex items-center gap-1.5">
               <CheckCircle2 size={11} />
               Selected variant
             </span>
           ) : (
-            <span className="text-[10px] text-slate-600 font-mono group-hover:text-slate-400 transition-colors">
+            <span className="text-xs text-slate-500 group-hover:text-slate-300 transition-colors">
               Click to select
             </span>
           )}
-          <span className={cn("text-[10px] font-mono px-2 py-0.5 rounded border", tone.bg, tone.border, tone.color)}>
-            {variant.predictedCtr >= 0.1 ? "Top Pick" : variant.predictedCtr >= 0.08 ? "Strong" : "Solid"}
-          </span>
+
         </div>
       </div>
     </button>
@@ -371,68 +358,57 @@ function VariantCard({
 function AnalyticsPanel({ analytics }: { analytics: CampaignAnalytics }) {
   return (
     <div className="space-y-5 animate-fade-in">
-      {/* Expanded Grid System layout to hold 5 cards alongside each other cleanly */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         <MetricCard
           label="Targeted"
           value={analytics.totalTargeted.toString()}
-          sub="customers in cohort"
+          sub="customers in audience"
           delay={100}
         />
         <MetricCard
           label="Delivered"
           value={analytics.delivered.toString()}
-          sub={formatPct(analytics.deliveryRate) + " success"}
+          sub={formatPct(analytics.deliveryRate) + " delivery rate"}
           color="success"
           delay={200}
         />
         <MetricCard
-          label="Open Rate"
+          label="Open rate"
           value={formatPct(analytics.openRate)}
-          sub={`${analytics.opened} views`}
+          sub={`${analytics.opened} opened`}
           color="accent"
           delay={300}
         />
         <MetricCard
           label="Clicks"
           value={analytics.clicked.toString()}
-          sub={formatPct(analytics.clickRate) + " CTR"}
+          sub={formatPct(analytics.clickRate) + " click rate"}
           color="warning"
           delay={400}
         />
-        {/* Requirement TWO: Attributed Orders Card Block */}
         <MetricCard
-          label="Attributed Orders"
+          label="Attributed orders"
           value={analytics.ordersCalculated ? analytics.ordersCalculated.toString() : "0"}
-          sub="10% click conversion"
+          sub="Assumes 10% of clicks convert"
           color="success"
           delay={500}
         />
       </div>
 
       {/* Estimated revenue */}
-      <div className="bg-gradient-to-r from-accent/10 to-surface-2 border border-accent/20 rounded-xl p-5 animate-slide-up delay-500">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-xs text-text-muted uppercase tracking-wider mb-1">
-              Estimated Revenue Uplift
-            </p>
-            <p className="text-3xl font-bold gradient-text">
-              {formatINR(analytics.estimatedRevenue)}
-            </p>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center">
-            <TrendingUp size={22} className="text-accent-bright" />
-          </div>
+      <div className="glass-panel rounded-xl p-4 flex items-center justify-between">
+        <div>
+          <p className="text-xs font-medium text-slate-500 mb-1">Estimated revenue uplift</p>
+          <p className="text-2xl font-semibold text-white tabular-nums">{formatINR(analytics.estimatedRevenue)}</p>
+          <p className="text-xs text-slate-500 mt-1">Attributed orders × the audience&apos;s average order value</p>
         </div>
+        <TrendingUp size={20} className="text-slate-500" />
       </div>
 
       {/* Channel breakdown */}
       {analytics.channelBreakdown.length > 0 && (
-        <div className="bg-surface-2 border border-border rounded-xl p-4 animate-slide-up delay-300">
-          <p className="text-xs text-text-muted uppercase tracking-wider mb-3">
-            Channel Breakdown
-          </p>
+        <div className="glass-panel rounded-xl p-4">
+          <p className="text-xs font-medium text-slate-500 mb-3">Delivery rate by channel</p>
           <div className="space-y-2">
             {analytics.channelBreakdown.map((row) => {
               const ChannelIcon = CHANNEL_ICONS[row.channel];
@@ -453,7 +429,7 @@ function AnalyticsPanel({ analytics }: { analytics: CampaignAnalytics }) {
                   </span>
                   <div className="flex-1 h-1.5 bg-surface-3 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-accent rounded-full transition-all duration-1000"
+                      className="h-full bg-indigo-500 rounded-full transition-all duration-1000"
                       style={{ width: `${deliveryPct * 100}%` }}
                     />
                   </div>
@@ -550,264 +526,134 @@ function SegmentRoutingPipelineSimulation({
     { label: "Awaiting data ingestion", time: "—" },
   ];
 
-  // Engine status from real attributes
-  const engineStatus = !activeCustomer ? "Engine idle — no data ingested" :
-    daysSince > 90 ? "Win-back routing matrix active" :
-    daysSince > 45 ? "Re-engagement routing active" :
-    custStatus === "at_risk" ? "Churn prevention gateway engaged" :
-    (tier === "platinum" || tier === "gold") ? "VIP priority lane routing" :
-    "Standard routing gateway";
+  const channels = [
+    { key: "whatsapp", label: "WhatsApp", provider: "WhatsApp Business API" },
+    { key: "email", label: "Email", provider: "Transactional email (SES / SendGrid)" },
+    { key: "sms", label: "SMS", provider: "SMS gateway (Twilio)" },
+  ];
+  const recommendation = !activeCustomer
+    ? "Load customer data to see a recommendation."
+    : daysSince > 90
+    ? "Win-back message on the customer's preferred channel."
+    : daysSince > 45
+    ? "Re-engagement message on the customer's preferred channel."
+    : tier === "platinum" || tier === "gold"
+    ? "Priority VIP message on the customer's preferred channel."
+    : "Standard broadcast on the customer's preferred channel.";
 
-  // Gateway config: preferred channel ACTIVE, others STANDBY
-  const gatewayConfig = [
-    { name: "WhatsApp Gateway", chKey: "whatsapp", protocol: "WABA/v2.4", latency: "14ms", baseColor: "emerald" },
-    { name: "Email SMTP Relays", chKey: "email",    protocol: "SES/TLS1.3", latency: "42ms", baseColor: "blue"    },
-    { name: "SMS Ingest Node",   chKey: "sms",      protocol: "SMPP/v3.4",  latency: "8ms",  baseColor: "amber"   },
-  ].map(g => ({
-    ...g,
-    isActive: activeCustomer ? g.chKey === preferredCh : false,
-    status: activeCustomer && g.chKey === preferredCh ? "ACTIVE" : "STANDBY",
-    color: g.chKey === "whatsapp"
-      ? "text-emerald-400 border-emerald-950/50 bg-emerald-950/15"
-      : g.chKey === "email"
-      ? "text-blue-400 border-blue-950/50 bg-blue-950/15"
-      : "text-amber-400 border-amber-950/50 bg-amber-950/15",
-    dot: activeCustomer && g.chKey === preferredCh
-      ? (g.chKey === "whatsapp" ? "bg-emerald-500" : g.chKey === "email" ? "bg-blue-500" : "bg-amber-500")
-      : "bg-slate-600",
-  }));
-
-  const tierColor =
-    tier === "platinum" ? "from-slate-200 to-slate-400" :
-    tier === "gold"     ? "from-amber-300 to-yellow-500" :
-    tier === "silver"   ? "from-slate-300 to-slate-500" :
-                          "from-orange-400 to-amber-600";
-  const tierBadgeStyle =
-    tier === "platinum" ? "bg-slate-800/60 text-slate-200 border-slate-600/50" :
-    tier === "gold"     ? "bg-amber-950/60 text-amber-300 border-amber-700/40" :
-    tier === "silver"   ? "bg-slate-800/60 text-slate-300 border-slate-600/40" :
-                          "bg-orange-950/50 text-orange-400 border-orange-800/40";
+  const rupees = (activeCustomer?.totalSpend || activeCustomer?.totalSpent || 0).toLocaleString("en-IN");
 
   return (
-    <section data-tour="pipeline-diagram" className="w-full py-10 mb-12">
-      {/* ── Section header ── */}
-      <div className="relative mb-8">
-        <div className="absolute -inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/25 to-transparent" />
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-6">
-          <div>
-            <h3 className="text-sm font-medium text-white uppercase tracking-wide flex items-center gap-2.5">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-              Channel Routing Preview
-            </h3>
-            <p className="text-[11px] text-slate-500 font-mono mt-1">
-              Live preview for the selected customer — tier, engagement, and the channel AIRA would route them through
-            </p>
-          </div>
-          <div className="flex gap-2 flex-wrap text-[10px] font-mono">
-            <span className="px-2.5 py-1 rounded-lg border border-emerald-900/60 bg-emerald-950/30 text-emerald-400 font-semibold">
-              {totalCustomersCount} customers in store
-            </span>
-            <span className="px-2.5 py-1 rounded-lg border border-indigo-900/60 bg-indigo-950/30 text-indigo-400 font-semibold">
-              {totalOrdersCount} orders ingested
-            </span>
-          </div>
+    <section data-tour="pipeline-diagram" className="w-full mb-12">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+        <div>
+          <h3 className="text-lg font-semibold text-white tracking-tight">Channel routing</h3>
+          <p className="text-sm text-slate-400 mt-1">
+            How AIRA would reach the selected customer, based on their tier, recency and channel preference.
+          </p>
         </div>
+        <p className="text-sm text-slate-500 tabular-nums">
+          {totalCustomersCount} customers · {totalOrdersCount} orders loaded
+        </p>
       </div>
 
-      <div className="grid grid-cols-12 gap-4 items-stretch relative">
-        {/* SVG wires */}
-        <svg className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1000 300" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#6366f1" stopOpacity="0.7" />
-            </linearGradient>
-            <linearGradient id="wg2" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#6366f1" stopOpacity="0.7" />
-            </linearGradient>
-            <linearGradient id="wg3" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.7" />
-            </linearGradient>
-          </defs>
-          <path d="M 250 150 H 290" stroke="url(#wg1)" strokeWidth="2" fill="none" />
-          <path d="M 545 150 H 590" stroke="url(#wg2)" strokeWidth="2" fill="none" />
-          <path d="M 720 150 C 740 150, 750 70, 785 70" stroke="url(#wg3)" strokeWidth="1.5" fill="none" />
-          <path d="M 720 150 H 785" stroke="url(#wg3)" strokeWidth="1.5" fill="none" />
-          <path d="M 720 150 C 740 150, 750 230, 785 230" stroke="url(#wg3)" strokeWidth="1.5" fill="none" />
-          <circle r="3" fill="#6366f1"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 250 150 H 290" /></circle>
-          <circle r="3" fill="#6366f1"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 545 150 H 590" /></circle>
-          <circle r="3" fill="#6366f1"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 720 150 C 740 150, 750 70, 785 70" /></circle>
-          <circle r="3" fill="#3b82f6"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 720 150 H 785" /></circle>
-          <circle r="3" fill="#10b981"><animateMotion dur="4s" repeatCount="indefinite" path="M 720 150 C 740 150, 750 230, 785 230" /></circle>
-        </svg>
-
-        {/* ── Column A: User Node ── */}
-        <div className="col-span-12 lg:col-span-3 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 relative flex flex-col overflow-hidden">
-          {/* Subtle top glow bar */}
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
-          <div className="p-5 flex flex-col flex-1">
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-[11px] text-slate-500 uppercase tracking-wide">User Node</p>
-              <span className="text-[10px] font-mono bg-indigo-950/50 text-indigo-300 border border-indigo-800/40 px-1.5 py-0.5 rounded-md">LIVE FOCUS</span>
+      <div className="grid grid-cols-1 lg:grid-cols-3 rounded-xl border border-white/10 divide-y lg:divide-y-0 lg:divide-x divide-white/10 bg-[#11131c]">
+        {/* Customer */}
+        <div className="p-5">
+          <p className="text-xs font-medium text-slate-500 mb-4">Customer</p>
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-sm font-medium text-slate-200 flex-shrink-0">
+              {avatar}
             </div>
-
-            <div className="flex items-center gap-3 mb-5">
-              <div className={cn("w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center font-bold text-base shadow-lg border border-white/10 text-white flex-shrink-0", tierColor)}>
-                {avatar}
-              </div>
-              <div className="min-w-0 flex-1">
-                <h4 className="font-bold text-white text-sm truncate leading-tight">{displayName}</h4>
-                <p className="text-[10px] text-slate-500 font-mono truncate mt-0.5">{activeCustomer?.email || "—"}</p>
-                {activeCustomer?.city && (
-                  <p className="text-[10px] text-slate-600 font-mono mt-0.5">{activeCustomer.city}</p>
-                )}
-              </div>
-            </div>
-
-            <div className="space-y-2.5 font-mono text-[11px] mb-4">
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">LTV</span>
-                <span className="text-emerald-400 font-bold">₹{(activeCustomer?.totalSpend || activeCustomer?.totalSpent || 0).toLocaleString()}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">Orders</span>
-                <span className="text-indigo-300 font-bold">{activeCustomer?.orderCount || 0}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">Tier</span>
-                <span className={cn("text-[10px] px-1.5 py-0.5 rounded border font-bold uppercase", tierBadgeStyle)}>{tier}</span>
-              </div>
-            </div>
-
-            {/* Engagement bar */}
-            {activeCustomer && (
-              <div className="mb-4">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] text-slate-600 uppercase">Engagement</span>
-                  <span className="text-[10px] font-mono text-slate-400">{engScore}/100</span>
-                </div>
-                <div className="h-1.5 w-full rounded-full bg-slate-800">
-                  <div
-                    className={cn("h-full rounded-full transition-all", engScore >= 70 ? "bg-emerald-500" : engScore >= 45 ? "bg-amber-500" : "bg-red-500")}
-                    style={{ width: `${engScore}%` }}
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="text-[10px] font-mono text-indigo-400/70 bg-indigo-950/20 border border-indigo-900/30 rounded-lg px-2 py-1.5 mt-auto">
-              Selected from Customer Spotlight · scroll up to change
+            <div className="min-w-0">
+              <p className="font-medium text-white truncate">{displayName}</p>
+              <p className="text-xs text-slate-500 truncate">
+                {activeCustomer?.email || "—"}
+                {activeCustomer?.city ? ` · ${activeCustomer.city}` : ""}
+              </p>
             </div>
           </div>
-          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-indigo-500 border-2 border-slate-950 -translate-y-1/2 z-10" />
+          <dl className="grid grid-cols-3 gap-3 text-sm">
+            <div>
+              <dt className="text-xs text-slate-500">Lifetime value</dt>
+              <dd className="mt-0.5 text-slate-100 tabular-nums">₹{rupees}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-slate-500">Orders</dt>
+              <dd className="mt-0.5 text-slate-100 tabular-nums">{activeCustomer?.orderCount || 0}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-slate-500">Tier</dt>
+              <dd className="mt-0.5 text-slate-100 capitalize">{tier}</dd>
+            </div>
+          </dl>
+          <p className="mt-5 text-xs text-slate-500">Change the customer in Top customers above.</p>
         </div>
 
-        {/* ── Column B: Behavior Track ── */}
-        <div className="col-span-12 lg:col-span-3 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 relative overflow-hidden">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
-          <div className="p-5 flex flex-col h-full gap-4">
-            <p className="text-[11px] text-slate-500 uppercase tracking-wide">Behavior Track</p>
-
-            <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3">
-              <p className="text-[11px] text-slate-500 uppercase tracking-wide mb-2.5">Audience Insights</p>
-              <ul className="space-y-2">
-                {insights.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-[11px] text-slate-300 font-mono">
-                    <CheckCircle2 size={10} className="text-emerald-400 flex-shrink-0 mt-0.5" />
-                    <span className="leading-tight">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3">
-              <p className="text-[11px] text-slate-500 uppercase tracking-wide mb-3">Behavior Timeline</p>
-              <div className="space-y-3">
-                {timeline.map((tick, i) => (
-                  <div key={tick.label} className="flex items-start gap-2">
-                    <div className="flex flex-col items-center flex-shrink-0">
-                      <div className={cn("w-2 h-2 rounded-full ring-2", i === timeline.length - 1 ? "bg-emerald-400 ring-emerald-900 animate-pulse" : "bg-indigo-400 ring-indigo-900")} />
-                      {i < timeline.length - 1 && <div className="w-px h-5 bg-indigo-800/50 mt-1" />}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[11px] text-slate-200 font-mono leading-tight">{tick.label}</p>
-                      <p className="text-[10px] text-slate-500 font-mono">{tick.time}</p>
-                    </div>
-                  </div>
-                ))}
+        {/* Signals */}
+        <div className="p-5">
+          <p className="text-xs font-medium text-slate-500 mb-4">Signals</p>
+          <ul className="space-y-2.5">
+            {insights.map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm text-slate-300">
+                <CheckCircle2 size={14} className="text-slate-500 flex-shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          {activeCustomer && (
+            <div className="mt-5">
+              <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                <span>Engagement score</span>
+                <span className="tabular-nums text-slate-300">{engScore}/100</span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-slate-800">
+                <div className="h-full rounded-full bg-indigo-500" style={{ width: `${engScore}%` }} />
               </div>
             </div>
-          </div>
-          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-indigo-500 border-2 border-slate-950 -translate-y-1/2 z-10" />
+          )}
+          <ol className="mt-5 space-y-1.5 text-xs text-slate-500">
+            {timeline.map((tick) => (
+              <li key={tick.label} className="flex justify-between gap-3">
+                <span>{tick.label}</span>
+                <span className="tabular-nums text-slate-400">{tick.time}</span>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        {/* ── Column C: AIRA Brain ── */}
-        <div className="col-span-12 lg:col-span-2 flex flex-col items-center justify-center p-4 relative">
-          <div className="relative w-full max-w-[140px] aspect-square flex items-center justify-center mx-auto">
-            <div className="absolute inset-0 rounded-full border border-dashed border-indigo-500/25 animate-spin-slow" />
-            <div className="absolute inset-2 rounded-full border-2 border-double border-indigo-400/30 animate-spin-reverse-slow" />
-            <div className="absolute inset-0 rounded-full bg-indigo-500/5 blur-xl" />
-            <div className="relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-indigo-600 via-indigo-600 to-indigo-600 flex items-center justify-center border border-white/10 transition-transform duration-300 cursor-default">
-              <Brain size={28} className="text-white" />
-            </div>
-          </div>
-          <p className="mt-4 text-[11px] text-center text-indigo-300 uppercase tracking-wide leading-relaxed">
-            AIRA<br />Routing Engine
-          </p>
-          <p className="mt-1 text-[10px] font-mono text-slate-600 text-center max-w-[120px] leading-tight">
-            {engineStatus}
-          </p>
-          <div className="hidden lg:flex absolute -right-2 top-1/2 w-4 h-4 rounded-full bg-emerald-500 border-2 border-slate-950 -translate-y-1/2 z-10" />
-        </div>
-
-        {/* ── Column D: Gateway Routing Map ── */}
-        <div className="col-span-12 lg:col-span-4 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-900/60 to-slate-950/80 overflow-hidden">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent" />
-          <div className="p-5 flex flex-col h-full">
-            <p className="text-[11px] text-slate-500 uppercase tracking-wide mb-4">Gateway Routing Map</p>
-            <div className="space-y-3 flex-1">
-              {gatewayConfig.map((gateway) => (
-                <div
-                  key={gateway.name}
+        {/* Channel decision */}
+        <div className="p-5">
+          <p className="text-xs font-medium text-slate-500 mb-4">Channel</p>
+          <ul className="space-y-2">
+            {channels.map((ch) => {
+              const chosen = !!activeCustomer && ch.key === preferredCh;
+              return (
+                <li
+                  key={ch.key}
                   className={cn(
-                    "rounded-xl border p-3.5 font-mono text-xs transition-all duration-200",
-                    gateway.color,
-                    gateway.isActive && " border-emerald-700/60"
+                    "flex items-center justify-between rounded-lg border px-3 py-2.5 text-sm",
+                    chosen ? "border-indigo-500/50 bg-indigo-500/[0.06]" : "border-white/10",
                   )}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <span className={cn("w-1.5 h-1.5 rounded-full", gateway.dot, gateway.isActive && "animate-pulse")} />
-                      <span className="font-bold tracking-tight">{gateway.name}</span>
-                    </div>
-                    {gateway.isActive && (
-                      <span className="text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/50 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
-                        PREFERRED
-                      </span>
-                    )}
+                  <div>
+                    <p className={chosen ? "text-white" : "text-slate-300"}>{ch.label}</p>
+                    <p className="text-xs text-slate-500">{ch.provider}</p>
                   </div>
-                  <div className="flex items-center justify-between text-[10px] opacity-70">
-                    <span>{gateway.protocol}</span>
-                    <span className="flex items-center gap-1">
-                      <span className={cn("font-semibold", gateway.isActive ? "opacity-100" : "")}>{gateway.status}</span>
-                      <span className="text-slate-600">·</span>
-                      <span>{gateway.latency}</span>
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 text-[10px] font-mono text-slate-700 border-t border-slate-900 pt-3 leading-tight">
-              AIRA routes messages through the customer&apos;s preferred channel. The other two are kept on standby.
-            </p>
-          </div>
+                  {chosen && <span className="text-xs font-medium text-indigo-300">Selected</span>}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-4 text-sm text-slate-400">{recommendation}</p>
         </div>
       </div>
+
+      <DemoNote className="mt-3" title="No messaging providers are connected">
+        The channel choice is real: it comes from each customer&apos;s stored preference and activity. The providers
+        listed are where a production setup would send messages. Connecting them would need business accounts and API
+        keys, so this demo hands messages to a delivery simulator instead.
+      </DemoNote>
     </section>
   );
 }
@@ -829,8 +675,8 @@ function BuilderDossier() {
             <Users size={13} className="text-indigo-400" />
           </div>
           <div>
-            <p className="text-sm font-bold text-white font-mono">About the Builder — Aira K. Salish</p>
-            <p className="text-[10px] text-slate-500 font-mono mt-0.5">Who built AIRA and why · click to expand</p>
+            <p className="text-sm font-medium text-white">About the builder · Aira K. Salish</p>
+            <p className="text-xs text-slate-500 mt-0.5">Background and contact</p>
           </div>
         </div>
         <ChevronDown
@@ -853,7 +699,7 @@ function BuilderDossier() {
                 </div>
               </div>
               <div className="space-y-1">
-                <span className="text-[11px] tracking-wide bg-indigo-950/50 border border-indigo-800/40 text-indigo-300 px-2.5 py-0.5 rounded-full uppercase font-medium block">
+                <span className="text-[11px] bg-indigo-950/50 border border-indigo-800/40 text-indigo-300 px-2.5 py-0.5 rounded-full font-medium block">
                   AI/ML Student
                 </span>
                 <p className="text-[10px] font-mono text-slate-500">SRMIST · CSE (AI/ML)</p>
@@ -1577,6 +1423,9 @@ export default function HomePage() {
         </a>
 
         <div className="flex items-center gap-4">
+        <a href="#about-this-demo" className="hidden md:inline text-sm text-slate-400 hover:text-white transition-colors">
+          About this demo
+        </a>
       {/* Header controls: decision log and campaign history */}
         <div data-tour="control-toolbar" className="flex items-center gap-2">
           {/* What AIRA Did Trigger */}
@@ -1800,7 +1649,7 @@ export default function HomePage() {
         : "border-indigo-500/30 hover:border-indigo-500/60"
     )}>
       
-      <div className="flex items-center gap-2.5 text-xs text-indigo-400 font-medium uppercase tracking-wide mb-3">
+      <div className="flex items-center gap-2.5 text-xs text-indigo-400 font-medium mb-3">
         <Brain size={13} className="text-indigo-400" />
         <span>Campaign goal</span>
         <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse ml-1" />
@@ -1916,7 +1765,7 @@ export default function HomePage() {
     {/* Autocomplete Suggestions */}
     {showDropdown && dropdownMatches.length > 0 && !isThinking && (
       <div className="w-full mt-4 bg-slate-950 border border-indigo-500/30 rounded-xl shadow-2xl max-h-64 overflow-y-auto custom-scrollbar divide-y divide-indigo-900/30 animate-fade-in">
-        <div className="bg-indigo-950/30 px-4 py-2.5 text-xs text-indigo-300 font-medium uppercase tracking-wide flex items-center gap-2">
+        <div className="bg-indigo-950/30 px-4 py-2.5 text-xs text-indigo-300 font-medium flex items-center gap-2">
           <Sparkles size={12} />
           {dropdownMatches.length} suggestion{dropdownMatches.length !== 1 ? "s" : ""} · ↑ ↓ to navigate · Enter to use
         </div>
@@ -1959,7 +1808,7 @@ export default function HomePage() {
                   className={cn(
                     "w-8 h-8 rounded-xl flex items-center justify-center",
                     isThinking
-                      ? "bg-accent/20 animate-pulse"
+                      ? "bg-accent/20"
                       : "bg-success/20"
                   )}
                 >
@@ -1971,12 +1820,12 @@ export default function HomePage() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-text-primary">
-                    {isThinking ? "AIRA is reasoning" : "Analysis complete"}
+                    {isThinking ? "Planning the campaign" : "Plan ready"}
                   </p>
                   <p className="text-xs text-text-muted">
                     {isThinking
                       ? `Step ${Math.min(currentStepIndex + 1, THINKING_STEPS.length)} of ${THINKING_STEPS.length}`
-                      : `All ${THINKING_STEPS.length} steps done · ${
+                      : `${campaign?.agentReasoning.generatedBy === "rules" ? "Rule-based planner" : "Llama 3.3 via Groq"} · ${
                           campaign?.agentReasoning.processingTimeMs
                             ? `${(campaign.agentReasoning.processingTimeMs / 1000).toFixed(1)}s`
                             : "done"
@@ -1984,11 +1833,13 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                {/* Confidence badge — shown once done */}
                 {campaign && !isThinking && (
-                  <div className="ml-auto flex items-center gap-1.5 bg-success/10 border border-success/20 text-success text-xs font-medium px-3 py-1.5 rounded-full">
-                    <TrendingUp size={11} />
-                    {Math.round(campaign.agentReasoning.confidence * 100)}% confidence
+                  <div
+                    className="ml-auto text-right text-xs text-slate-500"
+                    title="Self-reported by the planner, not a calibrated probability"
+                  >
+                    <p className="text-slate-300 tabular-nums">{Math.round(campaign.agentReasoning.confidence * 100)}%</p>
+                    <p>confidence</p>
                   </div>
                 )}
               </div>
@@ -2007,12 +1858,19 @@ export default function HomePage() {
                 ))}
               </div>
 
+              {campaign && !isThinking && campaign.agentReasoning.generatedBy === "rules" && (
+                <DemoNote className="mx-3 mb-3" title="Written by the rule-based planner, not the language model">
+                  The Groq API key isn&apos;t configured for this deployment (or the call failed), so AIRA used its
+                  built-in templates and rules to pick the audience, write the messages and choose the channel. The
+                  flow is the same either way. With a <code className="text-xs text-slate-300">GROQ_API_KEY</code> set,
+                  Llama 3.3 writes the copy and the reasoning instead.
+                </DemoNote>
+              )}
+
               {/* Reasoning summary — shown once thinking is done */}
               {campaign && !isThinking && (
                 <div className="mx-3 mb-3 p-4 bg-surface-2 rounded-xl border border-border animate-fade-in">
-                  <p className="text-xs text-text-muted uppercase tracking-wider mb-2">
-                    What AIRA decided
-                  </p>
+                  <p className="text-xs font-medium text-slate-500 mb-2">Summary</p>
                   <p className="text-sm text-text-secondary leading-relaxed">
                     {campaign.agentReasoning.goalSummary}
                   </p>
@@ -2023,7 +1881,7 @@ export default function HomePage() {
                           key={i}
                           className="text-xs text-warning bg-warning/10 border border-warning/20 rounded-full px-2.5 py-0.5"
                         >
-                          ⚠ {flag}
+                          {flag}
                         </span>
                       ))}
                     </div>
@@ -2045,12 +1903,7 @@ export default function HomePage() {
             {/* ── Suggested Audience ─────────────────────────────────────── */}
             <section ref={reviewSectionRef} className="mb-6 animate-slide-up scroll-mt-12">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 rounded-lg bg-accent/20 flex items-center justify-center">
-                  <Users size={13} className="text-accent-bright" />
-                </div>
-                <h2 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
-                  Suggested Audience
-                </h2>
+                <h2 className="text-lg font-semibold text-white tracking-tight">Suggested audience</h2>
               </div>
 
               <div className="bg-surface border border-border rounded-2xl p-5">
@@ -2070,6 +1923,15 @@ export default function HomePage() {
                     <p className="text-xs text-text-muted">customers</p>
                   </div>
                 </div>
+
+                {importCount > 0 && campaign.audience.estimatedSize > importCount && (
+                  <DemoNote className="mb-4" title="Audience is larger than the data you loaded">
+                    The server starts with a built-in set of sample customers, and imported customers are added to it
+                    rather than replacing it, so audiences can include sample customers. On the hosted demo your import
+                    may also be held by a different server instance, because data is kept in memory rather than in a
+                    shared database.
+                  </DemoNote>
+                )}
 
                 {/* Rationale */}
                 <p className="text-xs text-text-muted leading-relaxed mb-4 italic border-l-2 border-accent/30 pl-3">
@@ -2094,12 +1956,7 @@ export default function HomePage() {
             {/* ── Message Variants ───────────────────────────────────────── */}
             <section className="mb-6 animate-slide-up delay-100">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 rounded-lg bg-accent/20 flex items-center justify-center">
-                  <MessageSquare size={13} className="text-accent-bright" />
-                </div>
-                <h2 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
-                  Message Variants
-                </h2>
+                <h2 className="text-lg font-semibold text-white tracking-tight">Message variants</h2>
                 <span className="ml-auto text-xs text-text-muted">
                   Pick one to send
                 </span>
@@ -2135,12 +1992,7 @@ export default function HomePage() {
             {/* ── Chosen Channel ─────────────────────────────────────────── */}
             <section className="mb-8 animate-slide-up delay-200">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 rounded-lg bg-accent/20 flex items-center justify-center">
-                  <Radio size={13} className="text-accent-bright" />
-                </div>
-                <h2 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
-                  Chosen Channel
-                </h2>
+                <h2 className="text-lg font-semibold text-white tracking-tight">Channel</h2>
               </div>
 
               <div className="bg-surface border border-border rounded-2xl p-5">
@@ -2193,56 +2045,42 @@ export default function HomePage() {
         {/* ── Analytics & Live Telemetry Results ───────────────────────────── */}
         {isResults && analytics && (
           <section className="space-y-6 animate-slide-up">
-            <div className="flex items-center gap-2 flex-wrap">
-              <div className="w-6 h-6 rounded-lg bg-success/20 flex items-center justify-center">
-                <BarChart3 size={13} className="text-success" />
-              </div>
-              <h2 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
-                Campaign Results
-              </h2>
-              <span className="ml-2 text-xs bg-success/10 border border-success/20 text-success px-2.5 py-0.5 rounded-full">
-                Active
-              </span>
-              <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 bg-emerald-950/30 border border-emerald-800/50 px-2 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-                Updating live
-              </span>
-            </div>
-
-            {/* Live Delivery Terminal */}
-            <div className="space-y-4">
-              {/* Two-service explanation — clean, no button */}
-              <div className="rounded-xl border border-slate-800/70 bg-slate-900/40 px-4 py-3 space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-                  <span className="text-[11px] font-medium text-emerald-400 uppercase tracking-wide">Two-Service Callback Loop</span>
-                </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed font-sans">
-                  On launch, the CRM dispatches each message to a <span className="text-emerald-400">separate channel service</span>. That service simulates delivery, then posts events back to <code className="text-slate-400 font-mono bg-slate-950/60 px-1 rounded">/api/receipts</code> — updating delivered, opened, and clicked counts in real time, mirroring how providers like Twilio and SendGrid work.
-                </p>
-                <p className="text-[10px] font-mono text-slate-500">
-                  Channel service → <span className="text-slate-400">api.aira-channel-service.onrender.com</span> · <span className="text-slate-400">POST /dispatch</span>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold text-white tracking-tight">Campaign results</h2>
+                <p className="text-sm text-slate-400 mt-1">
+                  Messages go to a separate channel service, which reports delivery, open and click events back to
+                  <code className="mx-1 text-xs text-slate-300 bg-white/5 px-1 py-0.5 rounded">/api/receipts</code>
+                  the way providers like Twilio and SendGrid use webhooks.
                 </p>
               </div>
-
-              <div className="flex items-center gap-2 pl-1 text-xs font-semibold text-text-secondary uppercase tracking-wider">
-                <TerminalIcon size={12} className="text-amber-500" />
-                Live Delivery Feed
-              </div>
-
-              <CallbackTerminal
-                isCampaignActive={isResults}
-                campaignId={campaign?.id ?? null}
-                matchedCustomerIds={campaign?.audience?.matchedCustomerIds || []}
-              />
+              <span className="flex-shrink-0 text-xs text-emerald-400 border border-emerald-500/20 rounded-md px-2 py-1">Launched</span>
             </div>
+
+            <CallbackTerminal
+              isCampaignActive={isResults}
+              campaignId={campaign?.id ?? null}
+              matchedCustomerIds={campaign?.audience?.matchedCustomerIds || []}
+            />
+
+            {analytics.delivered === 0 && (
+              <DemoNote title="Why the delivery numbers below may stay at zero">
+                To keep the project self-contained there is no database: campaign data lives in server memory. On
+                Vercel, each request can be handled by a different server instance, so the channel service&apos;s
+                delivery callbacks often reach an instance that doesn&apos;t hold this campaign. Run the app locally
+                (<code className="text-xs text-slate-300">npm run dev</code>, plus{" "}
+                <code className="text-xs text-slate-300">node channel-service/index.js</code>) to see the counts update.
+                The event list above is generated in the browser to show what the flow looks like. Adding a shared
+                store such as Postgres or Redis would fix this in production.
+              </DemoNote>
+            )}
 
             {/* Structured Analytics Metric Panes */}
             <div className="w-full space-y-3">
               <AnalyticsPanel analytics={analytics} />
               {analytics.computedAt && (
-                <p className="text-[10px] text-slate-600 font-mono text-right">
-                  Last updated: {new Date(analytics.computedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                <p className="text-xs text-slate-500 text-right">
+                  Last updated {new Date(analytics.computedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                 </p>
               )}
             </div>
@@ -2306,9 +2144,10 @@ export default function HomePage() {
               </div>
 
       {/* ============================================================
-          ROADMAP, BUILDER AND KNOWN LIMITATIONS
+          DEMO SCOPE, ROADMAP, BUILDER AND KNOWN LIMITATIONS
           ============================================================ */}
       <div data-tour="showcase-sections" className="w-full space-y-12 mt-12 animate-fade-in">
+        <DemoScopeSection />
         <AIRoadmapSection />
 
         {/* ── About the Builder (collapsible) ── */}
@@ -2367,10 +2206,10 @@ export default function HomePage() {
                   </div>
                   <div className="flex flex-col items-end gap-1 flex-shrink-0">
                     {isActive && (
-                      <span className="text-[11px] bg-emerald-950/60 text-emerald-300 border border-emerald-700/50 px-1.5 py-0.5 rounded uppercase tracking-wide">Live</span>
+                      <span className="text-[11px] bg-emerald-950/60 text-emerald-300 border border-emerald-700/50 px-1.5 py-0.5 rounded">Live</span>
                     )}
                     <span className={cn(
-                      "text-[11px] px-1.5 py-0.5 rounded uppercase tracking-wide border",
+                      "text-[11px] px-1.5 py-0.5 rounded border",
                       CHANNEL_COLORS[c.chosenChannel]
                     )}>{c.chosenChannel}</span>
                   </div>
@@ -2383,7 +2222,7 @@ export default function HomePage() {
                     { label: "Clicked", value: a?.clicked ?? "—" },
                   ].map(({ label, value }) => (
                     <div key={label} className="text-center">
-                      <p className="text-[11px] text-slate-500 uppercase tracking-wide">{label}</p>
+                      <p className="text-[11px] text-slate-500">{label}</p>
                       <p className="text-sm font-bold text-white mt-0.5">{value}</p>
                     </div>
                   ))}
@@ -2423,7 +2262,7 @@ export default function HomePage() {
 
               
               <p className="text-slate-300 text-sm leading-relaxed mb-8 max-w-sm">
-                Type a campaign goal in plain English. AIRA picks the right customers, writes the messages, routes them through the best channel, and shows you live delivery results.
+                Type a campaign goal in plain English. AIRA picks the right customers, writes the messages, routes them through the best channel, and tracks (simulated) delivery.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-3 w-full">

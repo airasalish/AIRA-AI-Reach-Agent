@@ -15,8 +15,12 @@ export interface DispatchResult {
 }
 
 /**
- * Calls the external channel service with a batch of messages.
- * Returns 202 Accepted immediately — status callbacks arrive later at /api/receipts.
+ * Sends a batch of messages to the channel service (channel-service/index.js).
+ * The service acknowledges immediately; delivery, open and click callbacks
+ * arrive later at /api/receipts.
+ *
+ * Contract: POST {serviceUrl}/send
+ *   { campaignId, callbackBaseUrl, communications: [{ communicationId, customerId, channel }] }
  */
 export async function callChannelService(
   messages: ChannelMessage[],
@@ -24,19 +28,30 @@ export async function callChannelService(
 ): Promise<DispatchResult> {
   const serviceUrl = process.env.CHANNEL_SERVICE_URL || 'http://localhost:3001';
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'http://localhost:3000';
-  const crmReceiptUrl = `${appUrl}/api/receipts`;
 
-  const res = await fetch(`${serviceUrl}/dispatch`, {
+  const res = await fetch(`${serviceUrl}/send`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ campaignId, crmReceiptUrl, messages }),
+    body: JSON.stringify({
+      campaignId,
+      callbackBaseUrl: appUrl,
+      communications: messages.map((m) => ({
+        communicationId: m.id,
+        customerId: m.customerId,
+        channel: m.channel,
+      })),
+    }),
   });
 
   if (!res.ok) {
     throw new Error(`Channel service returned ${res.status}`);
   }
 
-  return res.json() as Promise<DispatchResult>;
+  return {
+    accepted: messages.length,
+    jobId: campaignId,
+    message: 'Accepted by channel service',
+  };
 }
 
 /** @deprecated Use callChannelService for real dispatch */

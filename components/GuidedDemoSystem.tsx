@@ -19,7 +19,7 @@ const GUIDED_TOUR_STEPS: TourStep[] = [
   { id: 'goal-input', title: 'Describe your goal', description: 'Type an objective in plain English. AIRA builds the audience, drafts three message variants and picks a channel.', target: '[data-tour="goal-input"]', position: 'top', highlightPadding: 16 },
   { id: 'control-toolbar', title: 'Decision log and history', description: 'Review the reasoning behind each campaign, or reopen past campaigns from this session.', target: '[data-tour="control-toolbar"]', position: 'top', highlightPadding: 12 },
   { id: 'observability-stack', title: 'Campaign snapshots', description: 'Every launched campaign is saved so you can restore its audience, messages and results later.', target: '[data-tour="observability-stack"]', position: 'top', highlightPadding: 12 },
-  { id: 'showcase-sections', title: 'Roadmap and limitations', description: 'What is planned next, and what AIRA does not do yet.', target: '[data-tour="showcase-sections"]', position: 'top', highlightPadding: 12 },
+  { id: 'showcase-sections', title: 'About this demo', description: 'Which parts are real, which are simulated, and why. Followed by the roadmap.', target: '[data-tour="showcase-sections"]', position: 'top', highlightPadding: 12 },
   { id: 'final-cta', title: 'You\'re ready', description: 'Pick a demo dataset, enter a goal, and review the campaign before launching it.', target: null, position: 'center', highlightPadding: 0 }
 ];
 
@@ -376,7 +376,7 @@ export const GuidedDemoSystem: React.FC<GuidedDemoSystemProps> = ({
               {/* Skip Option */}
               <button
                 onClick={handleSkipTour}
-                className="w-full py-1 text-[11px] text-slate-600 hover:text-slate-400 transition-colors font-medium uppercase tracking-wide"
+                className="w-full py-1 text-[11px] text-slate-600 hover:text-slate-400 transition-colors font-medium"
               >
                 Skip tour
               </button>

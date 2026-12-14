@@ -94,8 +94,8 @@ export default function TelemetryDashboard({
           onClick={() => setIsOpen(false)}
         >
           <Terminal size={16} className="text-indigo-400 transition-transform" />
-          <h3 className="text-xs font-medium text-slate-300 uppercase tracking-wide flex-1">AIRA Observability Stack</h3>
-          <span className="text-[10px] text-slate-600 font-mono opacity-60 group-hover:opacity-100 transition-opacity">← click to close</span>
+          <h3 className="text-xs font-medium text-slate-300 flex-1">Decision log</h3>
+          <span className="text-[10px] text-slate-600 font-mono opacity-60 group-hover:opacity-100 transition-opacity">Close</span>
         </div>
 
           {/* Tab Selection Row */}
@@ -118,7 +118,7 @@ export default function TelemetryDashboard({
               )}
             >
               <Database size={13} />
-              JSON Payload
+              Raw JSON
             </button>
           </div>
 
@@ -128,14 +128,14 @@ export default function TelemetryDashboard({
               <div className="space-y-3">
                 <div className="bg-slate-900/20 border border-slate-900 p-3 rounded-xl font-mono">
                   <div className="flex items-center justify-between mb-1.5">
-                    <h4 className="text-[11px] font-bold text-slate-300">⏱️ Time-Travel State Cache</h4>
+                    <h4 className="text-[11px] font-bold text-slate-300">Saved campaigns</h4>
                     {history.length > 0 && (
                       <button 
                         type="button"
                         onClick={clearHistory}
-                        className="text-[10px] text-rose-400 hover:text-rose-300 hover:underline transition-colors uppercase tracking-wider font-bold"
+                        className="text-[10px] text-rose-400 hover:text-rose-300 hover:underline transition-colors font-bold"
                       >
-                        Clear History
+                        Clear
                       </button>
                     )}
                   </div>
@@ -202,7 +202,7 @@ export default function TelemetryDashboard({
                   </div>
                 ) : (
                   <div className="text-center text-slate-600 italic text-xs py-12">
-                    {"{ } Awaiting real-time pipeline output..."}
+                    {"Run a campaign to see its JSON here."}
                   </div>
                 )}
               </div>
@@ -212,10 +212,10 @@ export default function TelemetryDashboard({
 
         {/* Sidebar Footer Operations */}
         <div className="border-t border-slate-900 pt-3 flex items-center justify-between font-mono text-[10px] select-none text-slate-600">
-          <span>AIRA Protocol v1.2</span>
+          <span>Saved in this browser</span>
           {history.length > 0 && (
             <button onClick={clearHistory} className="text-rose-500/70 hover:text-rose-400 hover:underline transition-colors">
-              Clear Storage
+              Clear saved campaigns
             </button>
           )}
         </div>
